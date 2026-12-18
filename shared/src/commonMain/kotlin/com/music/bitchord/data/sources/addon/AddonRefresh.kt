@@ -1,7 +1,7 @@
-package com.music.bitchord.data.sources.addon
+package com.music.bitfuse.data.sources.addon
 
-import com.music.bitchord.data.crypto.Sha256
-import com.music.bitchord.data.settings.PlatformSettings
+import com.music.bitfuse.data.crypto.Sha256
+import com.music.bitfuse.data.settings.PlatformSettings
 import io.ktor.http.URLBuilder
 import io.ktor.http.Url
 import io.ktor.http.takeFrom

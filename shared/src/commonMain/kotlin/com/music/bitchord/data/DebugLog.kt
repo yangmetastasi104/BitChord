@@ -1,4 +1,4 @@
-package com.music.bitchord.data
+package com.music.bitfuse.data
 
 import kotlin.concurrent.Volatile
 
@@ -19,7 +19,7 @@ import kotlin.concurrent.Volatile
  */
 object DebugLog {
 
-    const val TAG = "BitChord"
+    const val TAG = "BitFuse"
 
     /**
      * Off in a release build. Set from the host at startup; a default of true

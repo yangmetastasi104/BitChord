@@ -1,9 +1,9 @@
-package com.music.bitchord.data.sources.addon
+package com.music.bitfuse.data.sources.addon
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.sources.percent
-import com.music.bitchord.data.sources.module.SharedCalls
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.sources.percent
+import com.music.bitfuse.data.sources.module.SharedCalls
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,8 +68,8 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
     /**
      * Whether this addon has asked for [AddonAuth]'s credentials.
      *
-     * Learned rather than configured: the manifest declares `bitchordAuth`, or a
-     * request comes back `401` with `WWW-Authenticate: BitChord`. Until then
+     * Learned rather than configured: the manifest declares `bitfuseAuth`, or a
+     * request comes back `401` with `WWW-Authenticate: BitFuse`. Until then
      * nothing is sent — an addon that never asks never sees a header, and the
      * manifest call itself stays unauthenticated so the requirement can be
      * discovered at all.
@@ -103,9 +103,9 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
                 }
                 if (!manifest.isPlayable) {
                     val declared = manifest.resources.joinToString(", ")
-                    throw AddonException("This addon declares $declared — BitChord needs search and stream")
+                    throw AddonException("This addon declares $declared — BitFuse needs search and stream")
                 }
-                if (manifest.requiresBitChordAuth) authRequired = true
+                if (manifest.requiresBitFuseAuth) authRequired = true
                 manifest
             }.recoverCatching { failure ->
                 // A manifest 404 is not "no such track", it is "no addon here" — the
@@ -325,7 +325,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
                         renewed = true
                         continue
                     }
-                    response.status == 401 && !authRequired && isBitChordChallenge(response) -> {
+                    response.status == 401 && !authRequired && isBitFuseChallenge(response) -> {
                         // Learned rather than configured: the addon is asking for
                         // verification. The manifest stays public — it is how the
                         // app learns to authenticate at all.
@@ -336,7 +336,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
                         authRetries++
                         continue
                     }
-                    response.status == 401 && authRequired && isBitChordChallenge(response) -> {
+                    response.status == 401 && authRequired && isBitFuseChallenge(response) -> {
                         val code = errorCode(response)
                         when {
                             authRetries >= MAX_AUTH_RETRIES ->
@@ -359,7 +359,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
                     // always correct.
                     response.status >= 500 -> throw AddonUnavailable("HTTP ${response.status}")
                     response.status != 429 -> throw AddonException("HTTP ${response.status}")
-                    attempt >= MAX_RETRIES -> throw AddonUnavailable("This addon is rate limiting BitChord")
+                    attempt >= MAX_RETRIES -> throw AddonUnavailable("This addon is rate limiting BitFuse")
                     else -> retryAfter(response.body, attempt)
                 }
             } catch (e: CancellationException) {
@@ -397,19 +397,19 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
     }
 
     /**
-     * Whether a 401 is *our* challenge — `WWW-Authenticate: BitChord` — rather
+     * Whether a 401 is *our* challenge — `WWW-Authenticate: BitFuse` — rather
      * than another scheme's or a bare 401 the addon sends for its own reasons.
      *
      * `Http.getRaw` does not surface response headers, so the challenge is read
-     * from the body every BitChord-auth addon sends alongside it: the
-     * `error`/`bitchord_auth` pair the shared verifier writes. A bare 401 with
+     * from the body every BitFuse-auth addon sends alongside it: the
+     * `error`/`bitfuse_auth` pair the shared verifier writes. A bare 401 with
      * none of that is not ours.
      */
-    private fun isBitChordChallenge(response: com.music.bitchord.data.http.RawHttpText): Boolean =
-        response.body.orEmpty().contains("\"bitchord_auth\"") || response.body.orEmpty().contains("BitChord")
+    private fun isBitFuseChallenge(response: com.music.bitfuse.data.http.RawHttpText): Boolean =
+        response.body.orEmpty().contains("\"bitfuse_auth\"") || response.body.orEmpty().contains("BitFuse")
 
     /** The challenge's `code` field, as the addon-side verifiers name their refusals. */
-    private fun errorCode(response: com.music.bitchord.data.http.RawHttpText): String? =
+    private fun errorCode(response: com.music.bitfuse.data.http.RawHttpText): String? =
         Regex("\"code\"\\s*:\\s*\"([^\"]*)\"").find(response.body.orEmpty())?.groupValues?.get(1)
 
     /** The host a request URL points at, normalized the way the proof message needs. */
@@ -455,7 +455,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
     private fun keyOf(vararg parts: String) = parts.joinToString("|") { "${it.length}:$it" }
 
     companion object {
-        private const val TAG = "BitChord"
+        private const val TAG = "BitFuse"
 
         /** The tiers [AddonSource] asks in. */
         const val TIER_LOSSLESS = "LOSSLESS"
@@ -543,7 +543,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
         /** Auth handshakes before a refusal is final, counting the first learn-from-401 round. */
         private const val MAX_AUTH_RETRIES = 2
         private const val CALL_TIMEOUT_MS = 20_000L
-        private const val USER_AGENT = "BitChord"
+        private const val USER_AGENT = "BitFuse"
 
         /**
          * What [probeSearch] asks for. Deliberately an ordinary word rather than a
@@ -558,7 +558,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
 /**
  * Something about this addon or its URL that trying again will not fix — a document
  * that is not a manifest, an addon that cannot stream, a token that is no longer
- * accepted. Surfaced as [com.music.bitchord.data.sources.SourceHealth.Rejected],
+ * accepted. Surfaced as [com.music.bitfuse.data.sources.SourceHealth.Rejected],
  * with a line fit to show a user.
  */
 class AddonException(message: String) : Exception(message)
@@ -566,7 +566,7 @@ class AddonException(message: String) : Exception(message)
 /**
  * The addon is momentarily not answering — down, overloaded, rate limiting. Worth
  * keeping switched on and worth asking again on the next track, which is the whole
- * distinction [com.music.bitchord.data.sources.SourceHealth] draws.
+ * distinction [com.music.bitfuse.data.sources.SourceHealth] draws.
  */
 class AddonUnavailable(message: String) : Exception(message)
 

@@ -1,6 +1,6 @@
 import SwiftUI
 import Observation
-import BitChordShared
+import BitFuseShared
 import Foundation
 
 /// The remote file library, as one observable value.

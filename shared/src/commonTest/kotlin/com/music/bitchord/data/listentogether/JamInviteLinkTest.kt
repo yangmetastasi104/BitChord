@@ -1,4 +1,4 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -22,24 +22,24 @@ class JamInviteLinkTest {
 
     @Test
     fun `a custom-scheme link in the path is read`() {
-        assertEquals(code(), JamInviteLink.parseInvite("bitchord://party/ABC123")?.code)
+        assertEquals(code(), JamInviteLink.parseInvite("bitfuse://party/ABC123")?.code)
     }
 
     @Test
     fun `a custom-scheme link in the query is read`() {
-        assertEquals(code(), JamInviteLink.parseInvite("bitchord://party?code=ABC123")?.code)
+        assertEquals(code(), JamInviteLink.parseInvite("bitfuse://party?code=ABC123")?.code)
     }
 
     @Test
     fun `a lowercase code is accepted and upper-cased`() {
         // A code arrives in whatever case the sharer had it in; the server is
         // case-sensitive and the person tapping did nothing wrong.
-        assertEquals(code(), JamInviteLink.parseInvite("bitchord://party/abc123")?.code)
+        assertEquals(code(), JamInviteLink.parseInvite("bitfuse://party/abc123")?.code)
     }
 
     @Test
     fun `a trailing slash is tolerated`() {
-        assertEquals(code(), JamInviteLink.parseInvite("bitchord://party/ABC123/")?.code)
+        assertEquals(code(), JamInviteLink.parseInvite("bitfuse://party/ABC123/")?.code)
     }
 
     @Test
@@ -52,14 +52,14 @@ class JamInviteLinkTest {
 
     @Test
     fun `a web invite is read`() {
-        assertEquals(code(), JamInviteLink.parseInvite("https://bitchord.kushagrasingh.in/invite/ABC123")?.code)
+        assertEquals(code(), JamInviteLink.parseInvite("https://bitfuse.kushagrasingh.in/invite/ABC123")?.code)
     }
 
     @Test
     fun `a web invite with a trailing slash is read`() {
         assertEquals(
             code(),
-            JamInviteLink.parseInvite("https://bitchord.kushagrasingh.in/invite/ABC123/")?.code,
+            JamInviteLink.parseInvite("https://bitfuse.kushagrasingh.in/invite/ABC123/")?.code,
         )
     }
 
@@ -67,7 +67,7 @@ class JamInviteLinkTest {
     fun `a web invite with other content around it is not`() {
         // The path is matched whole, so a link with something appended cannot
         // quietly parse as a code.
-        assertNull(JamInviteLink.parseInvite("https://bitchord.kushagrasingh.in/invite/ABC123/more"))
+        assertNull(JamInviteLink.parseInvite("https://bitfuse.kushagrasingh.in/invite/ABC123/more"))
     }
 
     // ---- Refusals ---------------------------------------------------------
@@ -98,21 +98,21 @@ class JamInviteLinkTest {
 
     @Test
     fun `the custom scheme with the wrong host is not an invite`() {
-        assertNull(JamInviteLink.parseInvite("bitchord://somethingelse/ABC123"))
+        assertNull(JamInviteLink.parseInvite("bitfuse://somethingelse/ABC123"))
     }
 
     @Test
     fun `plain http is not the invite domain`() {
         // The web invite is https. Accepting http would let anything on the
         // network rewrite a link into a different party.
-        assertNull(JamInviteLink.parseInvite("http://bitchord.kushagrasingh.in/invite/ABC123"))
+        assertNull(JamInviteLink.parseInvite("http://bitfuse.kushagrasingh.in/invite/ABC123"))
     }
 
     // ---- The server the invite names ---------------------------------------
 
     @Test
     fun `a server on the invite is carried through`() {
-        val invite = JamInviteLink.parseInvite("bitchord://party/ABC123?server=https://jam.example")
+        val invite = JamInviteLink.parseInvite("bitfuse://party/ABC123?server=https://jam.example")
         assertEquals("https://jam.example", invite?.serverUrl)
     }
 
@@ -149,7 +149,7 @@ class JamInviteLinkTest {
 
     @Test
     fun `an invite with no server carries none`() {
-        assertNull(JamInviteLink.parseInvite("bitchord://party/ABC123")?.serverUrl)
+        assertNull(JamInviteLink.parseInvite("bitfuse://party/ABC123")?.serverUrl)
     }
 
     // ---- Query parameters -------------------------------------------------
@@ -188,8 +188,8 @@ class JamInviteLinkTest {
     fun `an invite-looking link is recognised even if the code is wrong`() {
         // Whether to *offer* is a different question from whether it *parses*. A
         // link with a stale code should still say so rather than being ignored.
-        assertTrue(JamInviteLink.looksLikeInvite("bitchord://party/BADCODE"))
-        assertTrue(JamInviteLink.looksLikeInvite("https://bitchord.kushagrasingh.in/invite/ABC123"))
+        assertTrue(JamInviteLink.looksLikeInvite("bitfuse://party/BADCODE"))
+        assertTrue(JamInviteLink.looksLikeInvite("https://bitfuse.kushagrasingh.in/invite/ABC123"))
     }
 
     @Test

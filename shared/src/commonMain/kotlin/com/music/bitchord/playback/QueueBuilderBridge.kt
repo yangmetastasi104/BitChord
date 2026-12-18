@@ -1,8 +1,8 @@
-package com.music.bitchord.playback
+package com.music.bitfuse.playback
 
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.innertube.Innertube
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.settings.AppSettings
+import com.music.bitfuse.data.innertube.Innertube
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 

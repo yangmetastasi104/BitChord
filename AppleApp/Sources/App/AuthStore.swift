@@ -1,6 +1,6 @@
 import Foundation
 import Security
-import BitChordShared
+import BitFuseShared
 
 /// Encrypted-at-rest storage for the YouTube Music session cookie.
 ///

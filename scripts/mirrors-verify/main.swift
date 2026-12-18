@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import BitFuseShared
 
 // LyricsPlus's mirror rotation, against the real mirrors.
 //

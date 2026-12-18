@@ -1,4 +1,4 @@
-package com.music.bitchord.data.canvas
+package com.music.bitfuse.data.canvas
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -6,7 +6,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.settings.AppSettings
 
 object CanvasBridge {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

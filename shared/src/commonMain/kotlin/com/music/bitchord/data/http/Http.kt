@@ -1,4 +1,4 @@
-package com.music.bitchord.data.http
+package com.music.bitfuse.data.http
 
 /**
  * One HTTP seam for the whole app (port of upstream `data/Http.kt` per spec

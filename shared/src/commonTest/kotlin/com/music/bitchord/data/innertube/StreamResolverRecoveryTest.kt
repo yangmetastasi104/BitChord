@@ -1,8 +1,8 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.runTest
-import com.music.bitchord.data.http.RawHttpBytes
+import com.music.bitfuse.data.http.RawHttpBytes
 import kotlin.test.*
 
 /** The production resolver shell around upstream extraction, with synthetic media. */

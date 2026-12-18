@@ -1,4 +1,4 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 /**
  * Word-timed TTML from BetterLyrics (no API key).

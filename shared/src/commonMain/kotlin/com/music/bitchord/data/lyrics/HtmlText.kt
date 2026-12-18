@@ -1,4 +1,4 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 /**
  * Just enough HTML to read one element's text out of a page.

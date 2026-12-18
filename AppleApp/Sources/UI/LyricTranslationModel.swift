@@ -2,7 +2,7 @@ import SwiftUI
 import NaturalLanguage
 import Translation
 import CryptoKit
-import BitChordShared
+import BitFuseShared
 
 extension LyricsTranslator.Engine {
     var availability: LanguageAvailability {

@@ -1,7 +1,7 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.http.Http
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.coroutines.cancellation.CancellationException

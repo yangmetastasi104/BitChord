@@ -1,4 +1,4 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.concurrent.Volatile
@@ -11,7 +11,7 @@ import kotlin.coroutines.resume
  * `searchTracks()` and `getTrackStreamUrl()`, and the app runs them in a sandbox
  * with a wired-in `fetch()` and nothing else. That engine is a platform
  * dependency — QuickJS upstream, **JavaScriptCore** here — so like
- * [CipherUnlockBridge][com.music.bitchord.data.innertube.CipherUnlockBridge] the
+ * [CipherUnlockBridge][com.music.bitfuse.data.innertube.CipherUnlockBridge] the
  * execution is a Swift implementation registered at launch and the portable layer
  * waits on a callback.
  *

@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import BitFuseShared
 import os
 #if os(iOS)
 import UIKit
@@ -130,7 +130,7 @@ extension PlaybackController {
                            output.started, formatAgrees {
                             let message = "resume retained output \(output.sampleRate) Hz / \(output.channels) ch"
                             PlaybackDebugLog.shared.record(message)
-                            NSLog("[BitChord] %@", message)
+                            NSLog("[BitFuse] %@", message)
                             return
                         }
                         try engine.prepareTrackOutput(
@@ -145,7 +145,7 @@ extension PlaybackController {
                         )
                     }
                 } catch {
-                    NSLog("[BitChord] resume output preparation failed; continuing with current output: \(error)")
+                    NSLog("[BitFuse] resume output preparation failed; continuing with current output: \(error)")
                 }
                 await MainActor.run { [weak self] in
                     guard let self,

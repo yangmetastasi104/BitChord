@@ -1,4 +1,4 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.runTest

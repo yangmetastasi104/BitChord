@@ -1,7 +1,7 @@
-package com.music.bitchord.data.import
+package com.music.bitfuse.data.import
 
-import com.music.bitchord.data.innertube.Innertube
-import com.music.bitchord.data.model.PlaylistPrivacy
+import com.music.bitfuse.data.innertube.Innertube
+import com.music.bitfuse.data.model.PlaylistPrivacy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

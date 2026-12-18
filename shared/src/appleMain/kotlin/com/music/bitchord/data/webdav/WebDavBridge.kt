@@ -1,12 +1,12 @@
-package com.music.bitchord.data.webdav
+package com.music.bitfuse.data.webdav
 
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.remote.EmbeddedArt
-import com.music.bitchord.data.remote.RemoteArtworkStore
-import com.music.bitchord.data.remote.WebDavConfig
-import com.music.bitchord.data.remote.WebDavException
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.remote.EmbeddedArt
+import com.music.bitfuse.data.remote.RemoteArtworkStore
+import com.music.bitfuse.data.remote.WebDavConfig
+import com.music.bitfuse.data.remote.WebDavException
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -1,8 +1,8 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.sources.addon.AddonAuth
-import com.music.bitchord.data.sources.addon.AddonException
-import com.music.bitchord.data.sources.addon.AddonManifest
+import com.music.bitfuse.data.sources.addon.AddonAuth
+import com.music.bitfuse.data.sources.addon.AddonException
+import com.music.bitfuse.data.sources.addon.AddonManifest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -24,11 +24,11 @@ class AddonAuthTest {
     @Test
     fun `the signed message matches the protocol exactly`() {
         assertEquals(
-            "bitchord-addon-proof/v1\naddon.example.com\n1762300000000\nabc",
+            "bitfuse-addon-proof/v1\naddon.example.com\n1762300000000\nabc",
             AddonAuth.proofMessage("addon.example.com", 1762300000000, "abc"),
         )
         assertEquals(
-            "bitchord-desktop-attest/v1\nthe-challenge",
+            "bitfuse-desktop-attest/v1\nthe-challenge",
             AddonAuth.attestMessage("the-challenge"),
         )
     }
@@ -109,27 +109,27 @@ class AddonAuthTest {
     }
 
     @Test
-    fun `a manifest declaring bitchordAuth reads as requiring verification`() {
+    fun `a manifest declaring bitfuseAuth reads as requiring verification`() {
         val json = Json { ignoreUnknownKeys = true }
         assertTrue(
             json.decodeFromString<AddonManifest>(
-                """{"id":"t","resources":["search","stream"],"bitchordAuth":true}""",
-            ).requiresBitChordAuth,
+                """{"id":"t","resources":["search","stream"],"bitfuseAuth":true}""",
+            ).requiresBitFuseAuth,
         )
         assertTrue(
             json.decodeFromString<AddonManifest>(
-                """{"id":"t","resources":["search","stream"],"bitchordAuth":1}""",
-            ).requiresBitChordAuth,
+                """{"id":"t","resources":["search","stream"],"bitfuseAuth":1}""",
+            ).requiresBitFuseAuth,
         )
         assertFalse(
             json.decodeFromString<AddonManifest>(
-                """{"id":"t","resources":["search","stream"],"bitchordAuth":0}""",
-            ).requiresBitChordAuth,
+                """{"id":"t","resources":["search","stream"],"bitfuseAuth":0}""",
+            ).requiresBitFuseAuth,
         )
         assertFalse(
             json.decodeFromString<AddonManifest>(
                 """{"id":"t","resources":["search","stream"]}""",
-            ).requiresBitChordAuth,
+            ).requiresBitFuseAuth,
         )
     }
 
@@ -140,18 +140,18 @@ class AddonAuthTest {
             AddonAuth.rejectionMessage("stale_proof"),
         )
         assertEquals(
-            "This addon didn't accept BitChord's verification (invalid_proof)",
+            "This addon didn't accept BitFuse's verification (invalid_proof)",
             AddonAuth.rejectionMessage("invalid_proof"),
         )
         assertEquals(
-            "This addon didn't accept BitChord's verification",
+            "This addon didn't accept BitFuse's verification",
             AddonAuth.rejectionMessage(null),
         )
     }
 
     @Test
     fun `header names are the protocol's`() {
-        assertEquals("X-BitChord-Token", AddonAuth.TOKEN_HEADER)
-        assertEquals("X-BitChord-Proof", AddonAuth.PROOF_HEADER)
+        assertEquals("X-BitFuse-Token", AddonAuth.TOKEN_HEADER)
+        assertEquals("X-BitFuse-Proof", AddonAuth.PROOF_HEADER)
     }
 }

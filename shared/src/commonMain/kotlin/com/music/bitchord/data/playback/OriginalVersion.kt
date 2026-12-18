@@ -1,6 +1,6 @@
-package com.music.bitchord.data.playback
+package com.music.bitfuse.data.playback
 
-import com.music.bitchord.data.settings.PlatformSettings
+import com.music.bitfuse.data.settings.PlatformSettings
 
 /**
  * The tracks the listener has sent back to YouTube's own upload by hand, and

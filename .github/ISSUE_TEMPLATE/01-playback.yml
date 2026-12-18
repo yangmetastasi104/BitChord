@@ -5,12 +5,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Check the [troubleshooting guide](https://github.com/flyingsquirrel0419/BitChord/blob/main/docs/TROUBLESHOOTING.md) and search existing issues. Reports are public. Remove account details, cookies, private URLs, and credentials from text and attachments.
+        Check the [troubleshooting guide](https://github.com/yangmetastasi104/BitFuse/blob/main/docs/TROUBLESHOOTING.md) and search existing issues. Reports are public. Remove account details, cookies, private URLs, and credentials from text and attachments.
   - type: input
     id: environment
     attributes:
-      label: Device, OS, and BitChord version/build
-      placeholder: "iPhone 15 Pro, iOS 27.2, BitChord 1.0.16 (30)"
+      label: Device, OS, and BitFuse version/build
+      placeholder: "iPhone 15 Pro, iOS 27.2, BitFuse 1.0.16 (30)"
     validations:
       required: true
   - type: dropdown

@@ -2,7 +2,7 @@ import CommonCrypto
 import CryptoKit
 import Foundation
 import Security
-import BitChordShared
+import BitFuseShared
 
 /// The P-256 key pair addon auth signs with, held in the Keychain.
 ///
@@ -15,7 +15,7 @@ private struct AddonKeyPair {
     let publicKey: SecKey
 
     static func load() -> AddonKeyPair? {
-        let tag = "app.bitchord.BitChord.addon-auth-key".data(using: .utf8)!
+        let tag = "com.music.bitfuse.addon-auth-key".data(using: .utf8)!
         // Try the stored key first.
         let query: [String: Any] = [
             kSecClass as String: kSecClassKey,
@@ -147,7 +147,7 @@ enum AddonAuthKeysWiring {
             lock.lock()
             defer { lock.unlock() }
             keyPair = nil
-            let tag = "app.bitchord.BitChord.addon-auth-key".data(using: .utf8)!
+            let tag = "com.music.bitfuse.addon-auth-key".data(using: .utf8)!
             let query: [String: Any] = [
                 kSecClass as String: kSecClassKey,
                 kSecAttrApplicationTag as String: tag,

@@ -1,4 +1,4 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.flow.MutableStateFlow

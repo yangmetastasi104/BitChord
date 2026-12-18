@@ -1,6 +1,6 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
-import com.music.bitchord.data.crypto.HmacSha256
+import com.music.bitfuse.data.crypto.HmacSha256
 import io.ktor.http.encodeURLQueryComponent
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -168,7 +168,7 @@ object Musixmatch {
         return "$base?$q"
     }
 
-    private fun nowMs(): Long = com.music.bitchord.data.canvas.canvasNowMs()
+    private fun nowMs(): Long = com.music.bitfuse.data.canvas.canvasNowMs()
 
     /**
      * UTC `yyyyMMdd` from epoch milliseconds (Howard Hinnant civil_from_days).

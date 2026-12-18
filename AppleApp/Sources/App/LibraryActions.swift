@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import BitFuseShared
 
 /// Swift wrappers over `LibraryActionsBridge` (likes, playlists, library save).
 @MainActor
@@ -177,7 +177,7 @@ enum LibraryActions {
 }
 
 extension Notification.Name {
-    static let likedSongsChanged = Notification.Name("bitchord.likedSongsChanged")
+    static let likedSongsChanged = Notification.Name("bitfuse.likedSongsChanged")
 }
 
 /// Optimistic ratings so hearts update immediately — same role as upstream `LikeState`.

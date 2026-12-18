@@ -1,7 +1,7 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.http.HttpStatusException
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.http.HttpStatusException
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.header
 import io.ktor.client.request.prepareGet
@@ -66,7 +66,7 @@ internal object DirectStreamDownload {
                             check(head.isNotEmpty()) { "Source returned no audio" }
                             if (path == null) {
                                 val ext = containerExtension(head) ?: error("Source returned a playlist or unsupported audio")
-                                path = "${NSTemporaryDirectory()}/bitchord-${NSUUID().UUIDString}.$ext"
+                                path = "${NSTemporaryDirectory()}/bitfuse-${NSUUID().UUIDString}.$ext"
                                 NSMutableData().writeToFile("$path.grow", atomically = true)
                                 total?.let { length ->
                                     val lengthFile = fopen("$path.len", "wb")

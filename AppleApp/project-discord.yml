@@ -2,7 +2,7 @@
 include:
   - project.yml
 targets:
-  BitChord:
+  BitFuse:
     settings:
       base:
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DISCORD_SOCIAL_SDK"
@@ -17,6 +17,6 @@ targets:
     info:
       properties:
         CFBundleURLTypes:
-          - CFBundleURLName: app.bitchord.BitChord.discord
+          - CFBundleURLName: com.music.bitfuse.discord
             CFBundleURLSchemes: [discord-1582260861999906929]
         LSApplicationQueriesSchemes: [discord]

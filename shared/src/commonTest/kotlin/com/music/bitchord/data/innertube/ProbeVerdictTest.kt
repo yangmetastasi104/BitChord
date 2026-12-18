@@ -1,6 +1,6 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.http.ProbeResult
+import com.music.bitfuse.data.http.ProbeResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

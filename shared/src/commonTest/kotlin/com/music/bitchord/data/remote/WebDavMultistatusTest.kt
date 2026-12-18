@@ -1,4 +1,4 @@
-package com.music.bitchord.data.remote
+package com.music.bitfuse.data.remote
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,10 +1,10 @@
 # Direct listening beta on iPhone and iPad
 
-Use build 68 or later for public discovery. Open **Listen together** from Now Playing, choose **Private** (default) or **Public**, set the number of people including yourself, then **Start party**. Keep BitChord open. Join by invite or **Browse public parties**. Existing private invites still work.
+Use build 68 or later for public discovery. Open **Listen together** from Now Playing, choose **Private** (default) or **Public**, set the number of people including yourself, then **Start party**. Keep BitFuse open. Join by invite or **Browse public parties**. Existing private invites still work.
 
 Public hosts elect one temporary directory peer via PeerJS. It receives public names, full public invites, participant counts and limits. Browsers contact it only on request and can search results locally. Names are unverified. The list may be incomplete during host turnover, under restrictive NAT or if the directory peer is unreachable. Browsing exposes your network address to that peer. Private parties never register. Public parties start with host-only controls. Joining pauses your player and leaves its queue intact.
 
-The room streams live Opus stereo audio from one BitChord native player. Try YouTube, a local track or an add-on. Separate playback paths such as the Apple Dolby player are outside the capture path. Audio may lag the player by several hundred milliseconds. Only share music you have permission to share.
+The room streams live Opus stereo audio from one BitFuse native player. Try YouTube, a local track or an add-on. Separate playback paths such as the Apple Dolby player are outside the capture path. Audio may lag the player by several hundred milliseconds. Only share music you have permission to share.
 
 From build 66, tap the people button in Now Playing to manage the room. Use the regular mini player or full player to pause, resume and skip. Scrub in Now Playing. Tap + to add a song and open Up Next to see the current song and up to seven upcoming songs. The sharing device must also run build 66 to support direct selection from the queue or search. From build 67, the listener looks up lyrics with their own enabled providers. Try a track change, a seek, pause, translation, a source change and a handoff. Check that locked guests can read lyrics without moving playback. Test normal and reduced motion while lyrics load. The sender’s embedded lyrics and video are not transmitted. For non-default playback speeds, update the sharing device to build 67 too.
 
@@ -12,8 +12,8 @@ Listeners can control playback, seek and add songs. The sharing device resolves 
 
 ## Connectivity and privacy
 
-- No BitChord server is required. PeerJS Cloud handles signaling and Google STUN helps devices discover network addresses. Peers may learn one another's IP address. There is no TURN fallback. Some mobile, hotel or corporate networks may prevent a connection.
-- Keep each private invite confidential. It contains a random room identifier and a 256-bit key in the fragment. BitChord passes only the identifier to PeerJS for routing. Anyone with the link can follow the room. End the room and create a new one to change the key.
+- No BitFuse server is required. PeerJS Cloud handles signaling and Google STUN helps devices discover network addresses. Peers may learn one another's IP address. There is no TURN fallback. Some mobile, hotel or corporate networks may prevent a connection.
+- Keep each private invite confidential. It contains a random room identifier and a 256-bit key in the fragment. BitFuse passes only the identifier to PeerJS for routing. Anyone with the link can follow the room. End the room and create a new one to change the key.
 - The WebRTC data channel carries encrypted audio, playback state, control requests and up to eight songs including the current song. Each channel uses a handshake and sequenced AES-GCM messages. No microphone audio, file paths, stream URLs or provider credentials are required. The host relays an approved guest’s stream to other guests.
 - A host admits up to 98 guests (99 people total). Each listener consumes another outgoing audio stream. Test upload bandwidth and device load before hosting large parties. There is no host migration. Background suspension, interruptions and network changes can end a session. Rejoin with the same invite if the host is still connected.
 - The bundled client is peerjs 1.5.5 from npm. The app runs the copy in DirectListening without downloading client scripts.

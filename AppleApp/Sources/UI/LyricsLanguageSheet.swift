@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 
 /// Pick a language to translate or romanise into.
 ///

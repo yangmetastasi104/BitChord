@@ -1,4 +1,4 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 /**
  * SHA-1 in pure Kotlin, for the SAPISIDHASH `Authorization` header.

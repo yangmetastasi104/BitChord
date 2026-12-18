@@ -1,4 +1,4 @@
-package com.music.bitchord.data.settings
+package com.music.bitfuse.data.settings
 
 /**
  * Portable key-value store seam (spec §1.3). Upstream backs settings with

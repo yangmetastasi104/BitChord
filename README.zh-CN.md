@@ -6,7 +6,7 @@
 
 <img src="artwork/readme/icon.png" width="88" alt="">
 
-# BitChord
+# BitFuse
 
 **适用于 iPhone 和 iPad 的开源 YouTube Music 客户端**
 
@@ -15,7 +15,7 @@
 [![iOS 和 iPadOS 18 或更高版本](https://img.shields.io/badge/iOS_%26_iPadOS-18%2B-30363D?style=flat-square&logo=apple)](#安装)
 [![GPL v3](https://img.shields.io/badge/License-GPLv3-30363D?style=flat-square)](LICENSE)
 
-<a href="https://github.com/flyingsquirrel0419/BitChord/releases/latest"><img src="artwork/readme/download-ios.svg" width="195" alt="下载 iPhone 和 iPad 版 BitChord"></a>
+<a href="https://github.com/yangmetastasi104/BitFuse/releases/latest"><img src="artwork/readme/download-ios.svg" width="195" alt="下载 iPhone 和 iPad 版 BitFuse"></a>
 
 [**主要功能**](#主要功能) · [安装](#安装) · [从源码构建](#从源码构建) · [文档](docs/README.md)
 
@@ -47,9 +47,9 @@
 
 ## 安装
 
-1. 在[最新版本](https://github.com/flyingsquirrel0419/BitChord/releases/latest)的 **Assets** 中下载以 `-ios-unsigned.ipa` 结尾的文件。需要 iOS 或 iPadOS 18 及以上版本。
+1. 在[最新版本](https://github.com/yangmetastasi104/BitFuse/releases/latest)的 **Assets** 中下载以 `-ios-unsigned.ipa` 结尾的文件。需要 iOS 或 iPadOS 18 及以上版本。
 2. 使用 [AltStore](https://altstore.io)、[SideStore](https://sidestore.io) 或 [Sideloadly](https://sideloadly.io) 签名并安装 IPA。如设备提示，请信任开发者描述文件。
-3. 打开 BitChord，搜索一首歌并播放。Google 登录是可选的。
+3. 打开 BitFuse，搜索一首歌并播放。Google 登录是可选的。
 
 <details>
 <summary>更新、签名与 iCloud</summary>
@@ -63,33 +63,33 @@
 请在 Apple 芯片 Mac 上安装 Xcode 27 及其命令行工具、XcodeGen、JDK 21、Rust（通过 rustup 安装）和 CMake。打包环境见 [iOS 发布工作流](.github/workflows/release.yml)。
 
 ```sh
-git clone https://github.com/flyingsquirrel0419/BitChord.git
-cd BitChord
+git clone https://github.com/yangmetastasi104/BitFuse.git
+cd BitFuse
 rustup target add aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim
 ./scripts/build-native-core.sh
 ./scripts/build-shared-framework.sh
 (cd AppleApp && xcodegen generate --spec project.yml)
-open AppleApp/BitChord.xcodeproj
+open AppleApp/BitFuse.xcodeproj
 ```
 
-在 Xcode 中选择 **BitChord** 方案和 iPhone、iPad 或 Apple 芯片模拟器。使用真机时，请在应用和小组件的 **Signing & Capabilities** 中分别配置开发团队和 App Group。
+在 Xcode 中选择 **BitFuse** 方案和 iPhone、iPad 或 Apple 芯片模拟器。使用真机时，请在应用和小组件的 **Signing & Capabilities** 中分别配置开发团队和 App Group。
 
 共享框架默认使用 Debug 配置。构建 Release 版本时运行 `CONFIG=release ./scripts/build-shared-framework.sh`。修改 `shared/` 或 `native-core/` 后需重新构建对应框架。详见[发布指南](APPLE_RELEASES.md)。
 
 ## 参与贡献
 
-[报告问题或提出建议](https://github.com/flyingsquirrel0419/BitChord/issues/new/choose) · [创建拉取请求](https://github.com/flyingsquirrel0419/BitChord/compare) · [贡献指南](CONTRIBUTING.md)
+[报告问题或提出建议](https://github.com/yangmetastasi104/BitFuse/issues/new/choose) · [创建拉取请求](https://github.com/yangmetastasi104/BitFuse/compare) · [贡献指南](CONTRIBUTING.md)
 
-如遇播放问题，请提供复现步骤、设备型号、系统版本、BitChord 版本和构建号以及音频输出设备。分享设置中的 **Diagnostic Reports** 之前，请先检查报告内容。
+如遇播放问题，请提供复现步骤、设备型号、系统版本、BitFuse 版本和构建号以及音频输出设备。分享设置中的 **Diagnostic Reports** 之前，请先检查报告内容。
 
 ## 致谢
 
-本项目基于 [Martin BAGUMA 的 Apple 移植版](https://github.com/bagumamartin/BitChord)，原作为 [Kushagra Singh 及贡献者开发的 BitChord](https://github.com/kushagrasinghx/BitChord)。参见[完整署名与版权声明](README.md#credits)和[截图来源](artwork/Sources.md)。
+本项目基于 [Martin BAGUMA 的 Apple 移植版](https://github.com/bagumamartin/BitFuse)，原作为 [Kushagra Singh 及贡献者开发的 BitFuse](https://github.com/kushagrasinghx/BitFuse)。参见[完整署名与版权声明](README.md#credits)和[截图来源](artwork/Sources.md)。
 
 ## 许可与法律声明
 
-BitChord 是独立开发的非官方客户端，与 YouTube 或 Google 没有关联，也未获其背书。
+BitFuse 是独立开发的非官方客户端，与 YouTube 或 Google 没有关联，也未获其背书。
 
 本项目采用 [GNU GPL v3.0](LICENSE)。部分组件另有条款，详见[第三方声明](THIRD_PARTY_NOTICES.md)、[许可证目录](LICENSES/)、[音频许可证](AppleApp/Resources/AudioLicenses/)及源文件头部。也可在设置中查看开源许可证，各版本源码见相应的 Git 标签。
 
-BitChord 不托管音乐目录，也不授予内容使用权。请遵守适用的版权法和各服务条款。服务可用性和广告形式可能变化。本软件不提供担保。
+BitFuse 不托管音乐目录，也不授予内容使用权。请遵守适用的版权法和各服务条款。服务可用性和广告形式可能变化。本软件不提供担保。

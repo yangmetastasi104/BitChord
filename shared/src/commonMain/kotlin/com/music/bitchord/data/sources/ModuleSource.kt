@@ -1,8 +1,8 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.model.Song
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -116,7 +116,7 @@ class ModuleSource(override val config: SourceConfig) : MusicSource, ConfigBacke
      * slow catalogue that turns out to be the one holding the FLAC.
      *
      * The requests are issued on a scope that outlives this call — see
-     * [com.music.bitchord.data.sources.module.SharedCalls] for why — so a cancelled
+     * [com.music.bitfuse.data.sources.module.SharedCalls] for why — so a cancelled
      * caller drops its await and nothing else.
      */
     override suspend fun search(

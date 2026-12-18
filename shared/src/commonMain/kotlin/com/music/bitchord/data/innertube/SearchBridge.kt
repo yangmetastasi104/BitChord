@@ -1,8 +1,8 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.model.SearchHit
-import com.music.bitchord.data.model.SearchFilter
-import com.music.bitchord.data.model.SearchResult
+import com.music.bitfuse.data.model.SearchHit
+import com.music.bitfuse.data.model.SearchFilter
+import com.music.bitfuse.data.model.SearchResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -120,7 +120,7 @@ object SearchBridge {
         )
     }
 
-    private fun trackHit(song: com.music.bitchord.data.model.Song, kind: String) = SearchHit(
+    private fun trackHit(song: com.music.bitfuse.data.model.Song, kind: String) = SearchHit(
         kind = kind,
         videoId = song.videoId,
         title = song.title,

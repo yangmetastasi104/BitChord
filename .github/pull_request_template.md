@@ -8,7 +8,7 @@
 
 ## Verification
 
-<!-- List commands and results. For device checks, include the model, OS, BitChord build, and audio route where relevant. State what you did not test. -->
+<!-- List commands and results. For device checks, include the model, OS, BitFuse build, and audio route where relevant. State what you did not test. -->
 
 - Checks run:
 - Not tested:

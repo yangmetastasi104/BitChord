@@ -1,4 +1,4 @@
-package com.music.bitchord.data.http
+package com.music.bitfuse.data.http
 
 import io.ktor.http.Url
 

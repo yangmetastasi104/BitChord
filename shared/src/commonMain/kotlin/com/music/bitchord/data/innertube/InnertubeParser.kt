@@ -1,21 +1,21 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.model.Account
-import com.music.bitchord.data.model.ArtistSubscriptionState
-import com.music.bitchord.data.model.BrowseItem
-import com.music.bitchord.data.model.BrowseType
-import com.music.bitchord.data.model.HomeShelf
-import com.music.bitchord.data.model.LibraryState
-import com.music.bitchord.data.model.LikeStatus
-import com.music.bitchord.data.model.MoodGenre
-import com.music.bitchord.data.model.MoodGenreSection
-import com.music.bitchord.data.model.SearchFilter
-import com.music.bitchord.data.model.SearchResult
-import com.music.bitchord.data.model.ShelfItem
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.model.SongMenu
-import com.music.bitchord.data.model.UserPlaylist
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.model.Account
+import com.music.bitfuse.data.model.ArtistSubscriptionState
+import com.music.bitfuse.data.model.BrowseItem
+import com.music.bitfuse.data.model.BrowseType
+import com.music.bitfuse.data.model.HomeShelf
+import com.music.bitfuse.data.model.LibraryState
+import com.music.bitfuse.data.model.LikeStatus
+import com.music.bitfuse.data.model.MoodGenre
+import com.music.bitfuse.data.model.MoodGenreSection
+import com.music.bitfuse.data.model.SearchFilter
+import com.music.bitfuse.data.model.SearchResult
+import com.music.bitfuse.data.model.ShelfItem
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.model.SongMenu
+import com.music.bitfuse.data.model.UserPlaylist
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -1162,7 +1162,7 @@ internal fun JsonElement?.firstRunText(): String? =
     this.a("runs")?.firstOrNull().s("text")
 
 /** Last thumbnail is the largest, taken exactly as offered — sizing happens
- *  where the image is drawn ([com.music.bitchord.data.model.artworkAt]). */
+ *  where the image is drawn ([com.music.bitfuse.data.model.artworkAt]). */
 internal fun JsonArray?.best(): String? = this?.lastOrNull().s("url")
 
 internal fun JsonArray?.isNotSquare(): Boolean {

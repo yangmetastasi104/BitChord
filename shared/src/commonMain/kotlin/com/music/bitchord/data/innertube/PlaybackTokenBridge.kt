@@ -1,8 +1,8 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 import com.metrolist.innertubex.extraction.*
 import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.http.Http
 import io.ktor.client.request.*
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType

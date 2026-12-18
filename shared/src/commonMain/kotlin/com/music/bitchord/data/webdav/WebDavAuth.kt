@@ -1,8 +1,8 @@
-package com.music.bitchord.data.webdav
+package com.music.bitfuse.data.webdav
 
-import com.music.bitchord.data.remote.WebDavConfig
-import com.music.bitchord.data.http.CredentialPolicy
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.remote.WebDavConfig
+import com.music.bitfuse.data.http.CredentialPolicy
+import com.music.bitfuse.data.settings.AppSettings
 
 /**
  * Which requests may carry this device's WebDAV credential, and what it is.
@@ -13,7 +13,7 @@ import com.music.bitchord.data.settings.AppSettings
  * Upstream publishes the host and the header into process-wide state, and
  * `Http`'s interceptor reads them on every outgoing request, so a `PROPFIND`, a cover
  * fetch and a playback range all pick the credential up without asking. This port's
- * [com.music.bitchord.data.http.Http] is a seam with a per-call header map and no
+ * [com.music.bitfuse.data.http.Http] is a seam with a per-call header map and no
  * interceptor, so the header is passed explicitly — which is why the decision of
  * *which* requests deserve it lives in one place and is asked for by name.
  *

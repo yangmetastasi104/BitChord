@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 import UniformTypeIdentifiers
 #if os(iOS)
 import UIKit
@@ -118,7 +118,7 @@ struct AccountIntegrationsView: View {
             DiscordSection()
             #else
             Section("Discord Rich Presence") {
-                Text("Music sharing is paused. BitChord no longer uses Discord account tokens. To end a previous session, open Devices in Discord settings.")
+                Text("Music sharing is paused. BitFuse no longer uses Discord account tokens. To end a previous session, open Devices in Discord settings.")
             }
             #endif
 

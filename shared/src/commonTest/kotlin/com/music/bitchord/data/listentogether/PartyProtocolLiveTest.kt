@@ -1,4 +1,4 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
  *
  * Every other protocol test uses a fixture shaped by hand, and a hand-shaped fixture
  * only proves the fixture and the decoder agree. These two were captured verbatim off
- * a live `bitchord-jam` on the LAN — the bytes below are the server's, not mine —
+ * a live `bitfuse-jam` on the LAN — the bytes below are the server's, not mine —
  * so they prove the decoder agrees with the *server*.
  *
  * That distinction is the whole point. The two things most likely to be wrong in a

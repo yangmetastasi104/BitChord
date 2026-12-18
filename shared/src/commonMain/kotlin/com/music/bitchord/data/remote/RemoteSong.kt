@@ -1,6 +1,6 @@
-package com.music.bitchord.data.remote
+package com.music.bitfuse.data.remote
 
-import com.music.bitchord.data.model.Song
+import com.music.bitfuse.data.model.Song
 
 /**
  * What every remote file library names a track, and the row itself.
@@ -35,7 +35,7 @@ object RemoteSong {
      * `playbackSourceId` because its row has to say which of several interchangeable
      * backends produced it, and the engine reads that field to choose. This port's
      * [Song] has no such field and the engine resolves by the address instead —
-     * [com.music.bitchord.playback.PlaybackController.resolveSource] passes anything
+     * [com.music.bitfuse.playback.PlaybackController.resolveSource] passes anything
      * that is not a `yt:` stream straight through, and the id already says where a
      * remote file lives, since [WebDavConfig.idFor] prefixes it. A string that
      * duplicates the id and that nothing reads is a second thing to keep in step.

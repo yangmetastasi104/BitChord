@@ -1,10 +1,10 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.AudioQuality
-import com.music.bitchord.data.sources.addon.AddonRefresh
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.settings.AppSettings
+import com.music.bitfuse.data.settings.AudioQuality
+import com.music.bitfuse.data.sources.addon.AddonRefresh
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -191,7 +191,7 @@ object SourceResolverBridge {
     ) = launch(callback) {
         val target = TrackMatcher.Target(title, artist, durationSec, album, isExplicit, isVideo)
         val request = SourceResolver.requestForDownload(
-            com.music.bitchord.data.settings.DownloadQuality.fromName(quality),
+            com.music.bitfuse.data.settings.DownloadQuality.fromName(quality),
         )
         SourceResolver.forDownload(target, request)?.let { callback.onResult(it.encode(), null) }
             ?: callback.onResult(null, null)
@@ -278,11 +278,11 @@ object SourceResolverBridge {
                 withTimeoutOrNull(15_000) {
                     val config = SourceRegistry.config(configId)
                     if (config != null) SourceRegistry.probeCandidate(config)
-                    else com.music.bitchord.data.sources.SourceHealth.Rejected("Unknown source")
-                } ?: com.music.bitchord.data.sources.SourceHealth.Unreachable("The source did not answer in time. Try again.")
+                    else com.music.bitfuse.data.sources.SourceHealth.Rejected("Unknown source")
+                } ?: com.music.bitfuse.data.sources.SourceHealth.Unreachable("The source did not answer in time. Try again.")
             } catch (e: kotlinx.coroutines.CancellationException) { throw e }
             catch (_: Exception) {
-                com.music.bitchord.data.sources.SourceHealth.Unreachable("The source could not be checked. Try again.")
+                com.music.bitfuse.data.sources.SourceHealth.Unreachable("The source could not be checked. Try again.")
             }
             callback.onResult(configId, healthName(health), healthDetail(health))
         }
@@ -328,7 +328,7 @@ object SourceResolverBridge {
             // one answer, and the editor wants a verdict rather than a name/detail
             // pair it has to re-join.
             callback.onResult(
-                health is com.music.bitchord.data.sources.SourceHealth.Ok,
+                health is com.music.bitfuse.data.sources.SourceHealth.Ok,
                 healthDetail(health),
             )
         }
@@ -477,18 +477,18 @@ object SourceResolverBridge {
 
     // ── Wire format ─────────────────────────────────────────────────────────
 
-    private fun healthName(health: com.music.bitchord.data.sources.SourceHealth): String =
+    private fun healthName(health: com.music.bitfuse.data.sources.SourceHealth): String =
         when (health) {
-            is com.music.bitchord.data.sources.SourceHealth.Ok -> "ok"
-            is com.music.bitchord.data.sources.SourceHealth.Unreachable -> "unreachable"
-            is com.music.bitchord.data.sources.SourceHealth.Rejected -> "rejected"
+            is com.music.bitfuse.data.sources.SourceHealth.Ok -> "ok"
+            is com.music.bitfuse.data.sources.SourceHealth.Unreachable -> "unreachable"
+            is com.music.bitfuse.data.sources.SourceHealth.Rejected -> "rejected"
         }
 
-    private fun healthDetail(health: com.music.bitchord.data.sources.SourceHealth): String =
+    private fun healthDetail(health: com.music.bitfuse.data.sources.SourceHealth): String =
         when (health) {
-            is com.music.bitchord.data.sources.SourceHealth.Ok -> health.detail.orEmpty()
-            is com.music.bitchord.data.sources.SourceHealth.Unreachable -> health.reason
-            is com.music.bitchord.data.sources.SourceHealth.Rejected -> health.reason
+            is com.music.bitfuse.data.sources.SourceHealth.Ok -> health.detail.orEmpty()
+            is com.music.bitfuse.data.sources.SourceHealth.Unreachable -> health.reason
+            is com.music.bitfuse.data.sources.SourceHealth.Rejected -> health.reason
         }
 
     private fun readFormat(document: String): StreamFormat? =

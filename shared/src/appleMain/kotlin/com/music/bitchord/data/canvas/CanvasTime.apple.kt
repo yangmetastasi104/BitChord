@@ -1,4 +1,4 @@
-package com.music.bitchord.data.canvas
+package com.music.bitfuse.data.canvas
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.posix.time

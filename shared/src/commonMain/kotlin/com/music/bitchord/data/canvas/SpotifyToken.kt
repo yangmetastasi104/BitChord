@@ -1,7 +1,7 @@
-package com.music.bitchord.data.canvas
+package com.music.bitfuse.data.canvas
 
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json

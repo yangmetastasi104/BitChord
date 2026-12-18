@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 #if canImport(UIKit)
 import UIKit
 #endif

@@ -18,7 +18,7 @@ pure-Kotlin interpreter, on upstream's own large-stack native threads
 (`CipherDispatcher.native.kt`). The JavaScriptCore adapter this directory
 carried for the earlier EJS solver is gone with that solver.
 
-BitChord supplies upstream's visitor-bound player-request token and video-bound
+BitFuse supplies upstream's visitor-bound player-request token and video-bound
 streaming-data token through an isolated WKWebView. Challenge HTTP uses a public,
 cookie-free client; web rendering blocks network loads, matching upstream.
 

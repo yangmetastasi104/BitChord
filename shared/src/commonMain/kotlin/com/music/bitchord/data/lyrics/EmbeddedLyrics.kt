@@ -1,9 +1,9 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 /**
  * The lyrics already sitting inside a downloaded file.
  *
- * Two fields are read, in this order: `BITCHORD_LYRICS` (word-timed), then
+ * Two fields are read, in this order: `BITFUSE_LYRICS` (word-timed), then
  * the container's standard lyrics field.
  */
 object EmbeddedLyrics {

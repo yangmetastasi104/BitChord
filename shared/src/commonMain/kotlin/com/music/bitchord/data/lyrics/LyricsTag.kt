@@ -1,6 +1,6 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**

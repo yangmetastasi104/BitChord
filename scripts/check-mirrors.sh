@@ -15,11 +15,11 @@ set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/.." && pwd)"
 
-fw="$repo/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
+fw="$repo/AppleApp/Frameworks/BitFuseShared.xcframework/macos-arm64"
 bin="$(mktemp -d)/mirrors-verify"
 xcrun swiftc -O -o "$bin" \
-  -F "$fw" -framework BitChordShared \
-  -Xlinker -rpath -Xlinker "$fw/BitChordShared.framework/Versions/A" \
+  -F "$fw" -framework BitFuseShared \
+  -Xlinker -rpath -Xlinker "$fw/BitFuseShared.framework/Versions/A" \
   "$here/mirrors-verify/main.swift" || exit 2
 
 exec "$bin"

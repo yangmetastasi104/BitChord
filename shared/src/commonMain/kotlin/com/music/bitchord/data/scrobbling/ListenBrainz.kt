@@ -1,7 +1,7 @@
-package com.music.bitchord.data.scrobbling
+package com.music.bitfuse.data.scrobbling
 
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.settings.AppSettings
 
 object ListenBrainz {
     private const val API = "https://api.listenbrainz.org/1/submit-listens"
@@ -28,7 +28,7 @@ object ListenBrainz {
         val durationPart = if (durationMs > 0) "\"duration_ms\":$durationMs," else ""
         val releasePart = if (album.isNullOrBlank()) "" else "\"release_name\":\"${esc(album)}\","
         val listened = if (listenedAt != null) "\"listened_at\":$listenedAt," else ""
-        val track = """{$listened"track_metadata":{"artist_name":"${esc(artist)}","track_name":"${esc(title)}",$releasePart"additional_info":{${durationPart}"position_ms":$positionMs,"submission_client":"BitChord"}}}"""
+        val track = """{$listened"track_metadata":{"artist_name":"${esc(artist)}","track_name":"${esc(title)}",$releasePart"additional_info":{${durationPart}"position_ms":$positionMs,"submission_client":"BitFuse"}}}"""
         val body = """{"listen_type":"$type","payload":[$track]}"""
         runCatching {
             Http.postJson(

@@ -1,8 +1,8 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.model.Song
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

@@ -1,4 +1,4 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.innertubex.InnerTubeLogger
@@ -13,8 +13,8 @@ import com.metrolist.innertubex.extraction.StreamResolveException
 import com.metrolist.innertubex.extraction.generateClientPlaybackNonce
 import com.metrolist.innertubex.models.YouTubeClient
 import com.metrolist.innertubex.models.YouTubeLocale
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.http.Http
 import io.ktor.client.statement.bodyAsText
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi

@@ -1,4 +1,4 @@
-package com.music.bitchord.data.model
+package com.music.bitfuse.data.model
 
 import kotlinx.serialization.Serializable
 
@@ -28,7 +28,7 @@ data class Song(
      *
      * Tri-state rather than a `Boolean = false`, and that is the whole point:
      * "not stated" and "stated as clean" are different claims, and
-     * [com.music.bitchord.data.sources.TrackMatcher] has to treat them differently
+     * [com.music.bitfuse.data.sources.TrackMatcher] has to treat them differently
      * — a source that has made no claim must not be rejected for it, while two
      * sources that both stated it and disagree are describing different masters.
      * Defaulting to `false` would make every silent source look like it had

@@ -1,6 +1,6 @@
 import Foundation
 import Observation
-import BitChordShared
+import BitFuseShared
 #if os(iOS)
 import UIKit
 #endif

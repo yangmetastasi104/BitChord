@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 
 /// Who is listening, from inside the player.
 ///

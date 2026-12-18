@@ -1,9 +1,9 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.DownloadQuality
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.settings.AppSettings
+import com.music.bitfuse.data.settings.DownloadQuality
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
@@ -56,7 +56,7 @@ object SourceResolver {
     fun requestForNow(): StreamRequest {
         val ceiling = AppSettings.effectiveAudioQualityFlow.value
         return when {
-            ceiling == com.music.bitchord.data.settings.AudioQuality.LOSSLESS -> StreamRequest.Lossless
+            ceiling == com.music.bitfuse.data.settings.AudioQuality.LOSSLESS -> StreamRequest.Lossless
             ceiling.maxKbps == Int.MAX_VALUE -> StreamRequest.Best
             else -> StreamRequest.Capped(ceiling.maxKbps)
         }
@@ -159,7 +159,7 @@ object SourceResolver {
      *
      * A YouTube track keeps its bare video id rather than a
      * [SourceRegistry.trackKey] — see [YouTubeSource] for why — so it reaches
-     * playback as `bitchord://watch?v=…` and never passes through [resolve].
+     * playback as `bitfuse://watch?v=…` and never passes through [resolve].
      * Without this, ordering a source above YouTube did nothing for anything
      * *queued* from YouTube: the library, a playlist, radio, the home feed — which
      * is very nearly everything. The list said "prefer my server" and only search

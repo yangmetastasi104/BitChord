@@ -1,4 +1,4 @@
-package com.music.bitchord.data.sources.addon
+package com.music.bitfuse.data.sources.addon
 
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
@@ -81,7 +81,7 @@ internal actual object AddonAuthKeys {
 
 /**
  * Swift-facing registration surface (stable ObjC names for the app to call),
- * shaped like [com.music.bitchord.data.innertube.CipherUnlockBridge]: the app
+ * shaped like [com.music.bitfuse.data.innertube.CipherUnlockBridge]: the app
  * installs an [Impl] at launch and every call completes through a callback.
  */
 object AddonAuthKeysBridge {

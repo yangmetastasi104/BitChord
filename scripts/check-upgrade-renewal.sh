@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 # Exercise the real Swift bookkeeping without a device or network.
-sed '/^import BitChordShared$/d' AppleApp/Sources/PlaybackSession/QualityUpgrade.swift > "$scratch/QualityUpgrade.swift"
+sed '/^import BitFuseShared$/d' AppleApp/Sources/PlaybackSession/QualityUpgrade.swift > "$scratch/QualityUpgrade.swift"
 cat > "$scratch/check.swift" <<'SWIFT'
 import Foundation
 struct KotlinInt { let value: Int32 }

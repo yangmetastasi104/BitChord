@@ -4,23 +4,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 -->
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
-        <title>BitChord</title>
-        <link>https://github.com/bagumamartin/BitChord</link>
-        <description>BitChord for macOS updates</description>
+        <title>BitFuse</title>
+        <link>https://github.com/bagumamartin/BitFuse</link>
+        <description>BitFuse for macOS updates</description>
         <language>en</language>
         <item>
             <title>1.0.8</title>
             <pubDate>Thu, 12 Nov 2026 08:16:43 +0000</pubDate>
-            <sparkle:fullReleaseNotesLink>https://github.com/bagumamartin/BitChord/releases/tag/v1.0.8</sparkle:fullReleaseNotesLink>
+            <sparkle:fullReleaseNotesLink>https://github.com/bagumamartin/BitFuse/releases/tag/v1.0.8</sparkle:fullReleaseNotesLink>
             <sparkle:version>17</sparkle:version>
             <sparkle:shortVersionString>1.0.8</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# BitChord 1.0.8
+            <description sparkle:format="markdown"><![CDATA[# BitFuse 1.0.8
 
 ## Playback
 
-- Fixes "Couldn't open a stream for that track" and "confirm you're not a bot" on networks where other YouTube clients still play. BitChord kept presenting the same YouTube identity once it had been flagged, so no retry, network or account could clear it. Each track is now asked for with a fresh anonymous identity, the way the working clients ask, and YouTube cookies are no longer stored.
+- Fixes "Couldn't open a stream for that track" and "confirm you're not a bot" on networks where other YouTube clients still play. BitFuse kept presenting the same YouTube identity once it had been flagged, so no retry, network or account could clear it. Each track is now asked for with a fresh anonymous identity, the way the working clients ask, and YouTube cookies are no longer stored.
 - The YouTube extractor is updated to InnerTubeX 0.11.6.
 - A track that fails is no longer asked for again in quick bursts, which could make a flagged network worse.
 - Diagnostic reports now say which YouTube client refused a track and why.
@@ -29,17 +29,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 - rustls 0.23.46.
 ]]></description>
-            <enclosure url="https://github.com/bagumamartin/BitChord/releases/download/v1.0.8/BitChord-1.0.8-build17-mac-arm64.dmg" length="19492298" type="application/octet-stream" sparkle:edSignature="N11U6bN8NZfR29kg6oyIJYhMfWsndiVugMhBtDSFAMlzp+PifTqogvq9Aq3Bf+tddyey5/UNjKQhowjQw5cVCA=="/>
+            <enclosure url="https://github.com/bagumamartin/BitFuse/releases/download/v1.0.8/BitFuse-1.0.8-build17-mac-arm64.dmg" length="19492298" type="application/octet-stream" sparkle:edSignature="N11U6bN8NZfR29kg6oyIJYhMfWsndiVugMhBtDSFAMlzp+PifTqogvq9Aq3Bf+tddyey5/UNjKQhowjQw5cVCA=="/>
         </item>
         <item>
             <title>1.0.7</title>
             <pubDate>Wed, 11 Nov 2026 23:36:13 +0000</pubDate>
-            <sparkle:fullReleaseNotesLink>https://github.com/bagumamartin/BitChord/releases/tag/v1.0.7</sparkle:fullReleaseNotesLink>
+            <sparkle:fullReleaseNotesLink>https://github.com/bagumamartin/BitFuse/releases/tag/v1.0.7</sparkle:fullReleaseNotesLink>
             <sparkle:version>16</sparkle:version>
             <sparkle:shortVersionString>1.0.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# BitChord 1.0.7
+            <description sparkle:format="markdown"><![CDATA[# BitFuse 1.0.7
 
 ## Automix
 
@@ -57,17 +57,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 - Songs start faster after launch: the prepared YouTube player is cached on disk.
 - The playing-row bars and the title marquee use far less CPU, especially on Mac.
 ]]></description>
-            <enclosure url="https://github.com/bagumamartin/BitChord/releases/download/v1.0.7/BitChord-1.0.7-build16-mac-arm64.dmg" length="19259191" type="application/octet-stream" sparkle:edSignature="ORN+YFCUjrg5yGAGyp/9HfEdvBJzJztkPOr4C/viC3c9g7l2lNM9CLJK7WKgfALPQlQCgsGF2wtAm85Tm7bnDw=="/>
+            <enclosure url="https://github.com/bagumamartin/BitFuse/releases/download/v1.0.7/BitFuse-1.0.7-build16-mac-arm64.dmg" length="19259191" type="application/octet-stream" sparkle:edSignature="ORN+YFCUjrg5yGAGyp/9HfEdvBJzJztkPOr4C/viC3c9g7l2lNM9CLJK7WKgfALPQlQCgsGF2wtAm85Tm7bnDw=="/>
         </item>
         <item>
             <title>1.0.6</title>
             <pubDate>Wed, 11 Nov 2026 11:28:57 +0000</pubDate>
-            <sparkle:fullReleaseNotesLink>https://github.com/bagumamartin/BitChord/releases/tag/v1.0.6</sparkle:fullReleaseNotesLink>
+            <sparkle:fullReleaseNotesLink>https://github.com/bagumamartin/BitFuse/releases/tag/v1.0.6</sparkle:fullReleaseNotesLink>
             <sparkle:version>15</sparkle:version>
             <sparkle:shortVersionString>1.0.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# BitChord 1.0.6
+            <description sparkle:format="markdown"><![CDATA[# BitFuse 1.0.6
 
 ## Now Playing
 
@@ -77,9 +77,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 - Release notes now cover every version you skipped. The update sheet lists each release between your version and the latest, newest first, and the first launch after an update shows what changed since the version you last ran.
 - Release notes are formatted: headings, lists, bold text, links and commands display properly instead of as raw Markdown.
-- **Mac:** **Check for Updates…** is in the BitChord menu.
+- **Mac:** **Check for Updates…** is in the BitFuse menu.
 ]]></description>
-            <enclosure url="https://github.com/bagumamartin/BitChord/releases/download/v1.0.6/BitChord-1.0.6-build15-mac-arm64.dmg" length="19185385" type="application/octet-stream" sparkle:edSignature="xoFt+884h3gDggafASt4ZMVxb7Qpqa0UthL8ftckE008/Vk+eCaABcQTHUEiFoMztvtaeS73MgC6/sheOsm3Cw=="/>
+            <enclosure url="https://github.com/bagumamartin/BitFuse/releases/download/v1.0.6/BitFuse-1.0.6-build15-mac-arm64.dmg" length="19185385" type="application/octet-stream" sparkle:edSignature="xoFt+884h3gDggafASt4ZMVxb7Qpqa0UthL8ftckE008/Vk+eCaABcQTHUEiFoMztvtaeS73MgC6/sheOsm3Cw=="/>
         </item>
     </channel>
 </rss>

@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import BitFuseShared
 import os
 #if os(iOS)
 import UIKit
@@ -55,7 +55,7 @@ extension PlaybackController {
                       let payload = try? JSONDecoder().decode(CanvasPayload.self, from: data),
                       let url = URL(string: payload.url) else {
                     PlaybackDebugLog.shared.record("Now Playing animated lookup found no matching video id=\(entry.id) album=\(entry.albumName != nil)")
-                    NSLog("[BitChord] no animated artwork found for '%@' by '%@'", entry.title, entry.artist)
+                    NSLog("[BitFuse] no animated artwork found for '%@' by '%@'", entry.title, entry.artist)
                     return
                 }
                 PlaybackDebugLog.shared.record("Now Playing animated lookup matched id=\(entry.id) source=\(payload.source) host=\(url.host ?? "local") format=\(url.pathExtension.lowercased())")
@@ -64,7 +64,7 @@ extension PlaybackController {
                 self.canvasSource = payload.source
                 self.prepareSystemArtwork(for: active.id, source: url,
                                           fallback: self.canvasFallbackURL, generation: generation)
-                NSLog("[BitChord] animated artwork source=%@ host=%@ for '%@'",
+                NSLog("[BitFuse] animated artwork source=%@ host=%@ for '%@'",
                       payload.source, url.host ?? "unknown", entry.title)
             }
         })
@@ -85,7 +85,7 @@ extension PlaybackController {
                               let payload = try? JSONDecoder().decode(CanvasPayload.self, from: data),
                               let url = URL(string: payload.url) else {
                             PlaybackDebugLog.shared.record("Now Playing animated lookup found no matching video id=\(latest.id) album=true")
-                            NSLog("[BitChord] no animated artwork found for '%@' by '%@' after album metadata arrived",
+                            NSLog("[BitFuse] no animated artwork found for '%@' by '%@' after album metadata arrived",
                                   latest.title, latest.artist)
                             return
                         }
@@ -95,7 +95,7 @@ extension PlaybackController {
                         self.canvasSource = payload.source
                         self.prepareSystemArtwork(for: latest.id, source: url,
                                                   fallback: self.canvasFallbackURL, generation: retryGeneration)
-                        NSLog("[BitChord] animated artwork source=%@ host=%@ for '%@' after album metadata arrived",
+                        NSLog("[BitFuse] animated artwork source=%@ host=%@ for '%@' after album metadata arrived",
                               payload.source, url.host ?? "unknown", latest.title)
                     }
                 })

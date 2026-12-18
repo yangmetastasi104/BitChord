@@ -4,7 +4,7 @@ let room = DirectInvite()
 precondition(DirectInvite(room.link) == room)
 precondition(DirectInvite("  " + room.link + "\n") == room)
 precondition(DirectInvite(room.link + "x") == nil)
-precondition(DirectInvite(room.link.replacingOccurrences(of: "bitchord:", with: "https:")) == nil)
+precondition(DirectInvite(room.link.replacingOccurrences(of: "bitfuse:", with: "https:")) == nil)
 precondition(DirectInvite(String(room.link.split(separator:"#")[0])) == nil)
 precondition(DirectInvite().link != room.link)
 

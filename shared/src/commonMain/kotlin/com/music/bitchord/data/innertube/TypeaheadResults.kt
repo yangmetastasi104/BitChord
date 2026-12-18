@@ -1,6 +1,6 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.model.SearchHit
+import com.music.bitfuse.data.model.SearchHit
 
 /** Alternate supplemental songs and browse cards before the client takes its visible prefix. */
 internal fun mergeTypeaheadResults(mixed: List<SearchHit>, songs: List<SearchHit>): List<SearchHit> {

@@ -1,4 +1,4 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 internal expect fun readFileHead(path: String, maxBytes: Int): ByteArray?
 

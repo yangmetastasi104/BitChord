@@ -1,7 +1,7 @@
-package com.music.bitchord.data.remote
+package com.music.bitfuse.data.remote
 
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.http.RawHttpText
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.http.RawHttpText
 
 /**
  * A minimal WebDAV client: `PROPFIND` listings with HTTP Basic auth.

@@ -1,6 +1,6 @@
-package com.music.bitchord.data.settings
+package com.music.bitfuse.data.settings
 
-import com.music.bitchord.data.lyrics.LyricsSource
+import com.music.bitfuse.data.lyrics.LyricsSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

@@ -105,7 +105,7 @@ struct DirectListeningSection: View {
                 } header: {
                     Text("Join a party")
                 } footer: {
-                    Text("PeerJS and Google STUN help devices connect. Browsing and joining can expose your IP address to peers. Keep BitChord open. Hosting more people uses more upload bandwidth.")
+                    Text("PeerJS and Google STUN help devices connect. Browsing and joining can expose your IP address to peers. Keep BitFuse open. Hosting more people uses more upload bandwidth.")
                 }
             }
         }

@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 import UniformTypeIdentifiers
 #if os(iOS)
 import UIKit
@@ -124,7 +124,7 @@ extension SettingsView {
             SettingsToggleLine(
                 glyph: .video,
                 title: "Stop When Backgrounded",
-                subtitle: "Pauses playback when BitChord is hidden or deactivated on Mac; closing a window uses its own setting",
+                subtitle: "Pauses playback when BitFuse is hidden or deactivated on Mac; closing a window uses its own setting",
                 isOn: $stopBackground
             )
         }
@@ -217,7 +217,7 @@ extension SettingsView {
         }
         buildUpdateRows(&rows)
         rows.row("GitHub", "github", "source", "code", "repository") {
-            Link("GitHub", destination: URL(string: "https://github.com/flyingsquirrel0419/BitChord")!)
+            Link("GitHub", destination: URL(string: "https://github.com/yangmetastasi104/BitFuse")!)
         }
         rows.row("Developer", "developer", "author", "github") {
             Link("Developer", destination: URL(string: "https://github.com/flyingsquirrel0419")!)

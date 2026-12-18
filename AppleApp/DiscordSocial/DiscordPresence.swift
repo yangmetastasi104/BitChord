@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 #if !DISCORD_TEST
-import BitChordShared
+import BitFuseShared
 #endif
 
 @MainActor @Observable
@@ -193,7 +193,7 @@ final class DiscordPresence {
         }
         if state == BCRevoked { stop("Disconnected"); return }
         if state == BCRevokeFailed || (revoking && now > deadline) {
-            stop("Disconnected locally. Remove BitChord in Discord → Authorized Apps.")
+            stop("Disconnected locally. Remove BitFuse in Discord → Authorized Apps.")
             return
         }
         if state == BCFailed || (state != BCReady && now > deadline) {

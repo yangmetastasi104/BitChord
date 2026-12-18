@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalAtomicApi::class)
 
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 import kotlin.concurrent.Volatile
 import kotlin.concurrent.atomics.AtomicReference

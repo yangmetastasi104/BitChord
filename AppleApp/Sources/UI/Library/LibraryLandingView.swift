@@ -4,7 +4,7 @@ import AppKit
 #else
 import UIKit
 #endif
-import BitChordShared
+import BitFuseShared
 import UniformTypeIdentifiers
 
 /// Upstream's unified Library landing page (`LibraryScreen.kt`):

@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import BitFuseShared
 
 extension PlaybackController {
     func pollStreamRecovery() {

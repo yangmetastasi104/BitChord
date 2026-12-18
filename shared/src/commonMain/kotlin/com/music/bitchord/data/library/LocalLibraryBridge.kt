@@ -1,7 +1,7 @@
-package com.music.bitchord.data.library
+package com.music.bitfuse.data.library
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject

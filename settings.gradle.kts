@@ -13,7 +13,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "bitchord-apple"
+rootProject.name = "bitfuse-apple"
 
 include(":shared")
 

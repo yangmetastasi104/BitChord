@@ -1,8 +1,8 @@
-# BitChord documentation
+# BitFuse documentation
 
-[Project home](../README.md) · [Releases](https://github.com/flyingsquirrel0419/BitChord/releases)
+[Project home](../README.md) · [Releases](https://github.com/yangmetastasi104/BitFuse/releases)
 
-## Using BitChord
+## Using BitFuse
 
 | I want to… | Start here |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Fix an install, source, or playback problem | [Troubleshooting](TROUBLESHOOTING.md) |
 | Use a renewal URL issued by my add-on provider | [Optional add-on renewal](../ADDON_REFRESH.md) |
 
-## Working on BitChord
+## Working on BitFuse
 
 | I want to… | Start here |
 | --- | --- |

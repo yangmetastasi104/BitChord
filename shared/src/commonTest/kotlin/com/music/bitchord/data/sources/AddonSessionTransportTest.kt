@@ -1,8 +1,8 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.sources.addon.AddonException
-import com.music.bitchord.data.sources.addon.AddonSessionTransport
-import com.music.bitchord.data.sources.addon.AddonUnavailable
+import com.music.bitfuse.data.sources.addon.AddonException
+import com.music.bitfuse.data.sources.addon.AddonSessionTransport
+import com.music.bitfuse.data.sources.addon.AddonUnavailable
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

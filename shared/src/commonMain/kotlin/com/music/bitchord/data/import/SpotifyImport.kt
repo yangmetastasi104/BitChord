@@ -1,10 +1,10 @@
-package com.music.bitchord.data.import
+package com.music.bitfuse.data.import
 
-import com.music.bitchord.data.canvas.SpotifyToken
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.innertube.Innertube
-import com.music.bitchord.data.innertube.InnertubeParser
-import com.music.bitchord.data.model.SearchResult
+import com.music.bitfuse.data.canvas.SpotifyToken
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.innertube.Innertube
+import com.music.bitfuse.data.innertube.InnertubeParser
+import com.music.bitfuse.data.model.SearchResult
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
@@ -16,7 +16,7 @@ import kotlinx.serialization.json.longOrNull
 import kotlin.math.abs
 
 /**
- * Importing a Spotify playlist into BitChord.
+ * Importing a Spotify playlist into BitFuse.
  *
  * Spotify's share links are the way in, its Web API is the source, and YouTube
  * Music's own search is how each track is found again. The session is the

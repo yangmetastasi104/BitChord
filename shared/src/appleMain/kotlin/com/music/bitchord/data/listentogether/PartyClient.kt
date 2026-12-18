@@ -1,4 +1,4 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 import io.ktor.client.HttpClient
 import io.ktor.client.request.bearerAuth

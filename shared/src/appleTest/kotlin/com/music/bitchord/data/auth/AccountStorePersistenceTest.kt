@@ -1,6 +1,6 @@
-package com.music.bitchord.data.auth
+package com.music.bitfuse.data.auth
 
-import com.music.bitchord.data.settings.SecretStoreBridge
+import com.music.bitfuse.data.settings.SecretStoreBridge
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import kotlin.test.AfterTest

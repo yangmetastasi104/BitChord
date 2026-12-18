@@ -1,4 +1,4 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

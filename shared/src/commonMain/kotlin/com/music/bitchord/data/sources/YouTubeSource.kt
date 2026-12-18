@@ -1,7 +1,7 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.model.artworkAt
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.model.artworkAt
 
 /**
  * Port of upstream `data/sources/YouTubeSource.kt`.
@@ -39,14 +39,14 @@ class YouTubeSource(override val config: SourceConfig) : MusicSource, ConfigBack
         waitForAll: Boolean,
         request: StreamRequest?,
     ): List<Song> = runCatching {
-        com.music.bitchord.data.innertube.InnertubeParser
-            .parseSearchSongs(com.music.bitchord.data.innertube.Innertube.search(query))
+        com.music.bitfuse.data.innertube.InnertubeParser
+            .parseSearchSongs(com.music.bitfuse.data.innertube.Innertube.search(query))
             .take(limit)
     }.getOrElse { emptyList() }
 
     /**
      * A YouTube track's stream is the `player` endpoint, which is the resolver's
-     * own job — see [com.music.bitchord.data.innertube.StreamResolver].
+     * own job — see [com.music.bitfuse.data.innertube.StreamResolver].
      *
      * Returning null here rather than reaching for it is deliberate: the player
      * walk carries the stand-down bookkeeping, the format ladder and the probe

@@ -1,11 +1,11 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.http.Http
 import kotlinx.serialization.json.Json
 
 private const val LYRICS_TIMEOUT_MS = 6_000L
 
-internal const val LYRICS_AGENT = "BitChord (https://github.com/bitchord)"
+internal const val LYRICS_AGENT = "BitFuse (https://github.com/bitfuse)"
 
 internal val lyricsJson = Json { ignoreUnknownKeys = true; isLenient = true }
 

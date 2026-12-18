@@ -1,6 +1,6 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.DebugLog
+import com.music.bitfuse.data.DebugLog
 import kotlin.concurrent.Volatile
 
 /**

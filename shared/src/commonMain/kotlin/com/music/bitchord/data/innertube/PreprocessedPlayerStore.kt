@@ -1,4 +1,4 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 /**
  * The stream cipher's preprocessed players, kept across launches.

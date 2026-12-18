@@ -1,7 +1,7 @@
-package com.music.bitchord.data.sources.addon
+package com.music.bitfuse.data.sources.addon
 
 /**
- * Proof, for the addons that ask for it, that a request comes from a BitChord
+ * Proof, for the addons that ask for it, that a request comes from a BitFuse
  * build and not a script or a browser.
  *
  * Upstream (Android) carries this in [upstream AddonAuth.kt]: a key minted in
@@ -16,23 +16,23 @@ package com.music.bitchord.data.sources.addon
  * token plus a signature the key made over a message naming the addon's host,
  * so a token copied off one device is useless anywhere else.
  *
- * Opt-in per addon. Nothing is sent unless the manifest declares `bitchordAuth`
- * or an addon answers `401` with `WWW-Authenticate: BitChord`; other addons
+ * Opt-in per addon. Nothing is sent unless the manifest declares `bitfuseAuth`
+ * or an addon answers `401` with `WWW-Authenticate: BitFuse`; other addons
  * never see the headers.
  *
- * Wire format: "Addon auth" in the BitChord addon docs, protocol version 1.
+ * Wire format: "Addon auth" in the BitFuse addon docs, protocol version 1.
  */
 object AddonAuth {
 
-    const val TOKEN_HEADER = "X-BitChord-Token"
-    const val PROOF_HEADER = "X-BitChord-Proof"
+    const val TOKEN_HEADER = "X-BitFuse-Token"
+    const val PROOF_HEADER = "X-BitFuse-Proof"
 
     /** What the token is signed over on the check-in, and what a proof signs per request. */
-    internal const val DESKTOP_CONTEXT = "bitchord-desktop-attest/v1"
-    internal const val PROOF_CONTEXT = "bitchord-addon-proof/v1"
+    internal const val DESKTOP_CONTEXT = "bitfuse-desktop-attest/v1"
+    internal const val PROOF_CONTEXT = "bitfuse-addon-proof/v1"
 
     /** The verification service. Not configurable at runtime: addons trust one issuer. */
-    internal const val AUTH_BASE = "https://bitchord-auth.kushagrasingh.in"
+    internal const val AUTH_BASE = "https://bitfuse-auth.kushagrasingh.in"
 
     /** Refreshed this long before expiry, so no request carries a token about to lapse. */
     internal const val REFRESH_BEFORE_MS = 5 * 60_000L
@@ -77,13 +77,13 @@ object AddonAuth {
     /** What to tell the listener when an addon refused credentials that were sent. */
     fun rejectionMessage(code: String?): String = when (code) {
         "stale_proof" -> "This device's clock may be wrong — check the date and time settings"
-        "unavailable" -> "This addon couldn't check BitChord's verification right now"
-        else -> "This addon didn't accept BitChord's verification" + (code?.let { " ($it)" } ?: "")
+        "unavailable" -> "This addon couldn't check BitFuse's verification right now"
+        else -> "This addon didn't accept BitFuse's verification" + (code?.let { " ($it)" } ?: "")
     }
 
     /**
      * Whether the session holds a token it can still prove with. For the sources
-     * screen: an addon declaring `bitchordAuth` can be health-checked without
+     * screen: an addon declaring `bitfuseAuth` can be health-checked without
      * waiting for a track to fail.
      */
     suspend fun hasCredentials(): Boolean = AddonAuthSession.hasCredentials()

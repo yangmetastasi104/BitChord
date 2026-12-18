@@ -1,7 +1,7 @@
-package com.music.bitchord.data.webdav
+package com.music.bitfuse.data.webdav
 
-import com.music.bitchord.data.remote.WebDavClient
-import com.music.bitchord.data.remote.WebDavConfig
+import com.music.bitfuse.data.remote.WebDavClient
+import com.music.bitfuse.data.remote.WebDavConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

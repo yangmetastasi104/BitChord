@@ -1,6 +1,6 @@
-package com.music.bitchord.data.canvas
+package com.music.bitfuse.data.canvas
 
-import com.music.bitchord.data.http.HttpStatusException
+import com.music.bitfuse.data.http.HttpStatusException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async

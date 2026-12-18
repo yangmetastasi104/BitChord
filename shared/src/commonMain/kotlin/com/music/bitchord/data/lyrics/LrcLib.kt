@@ -1,6 +1,6 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.http.Http
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -14,7 +14,7 @@ import kotlin.math.abs
 object LrcLib {
 
     private const val BASE = "https://lrclib.net/api"
-    private const val AGENT = "BitChord (https://github.com/bitchord)"
+    private const val AGENT = "BitFuse (https://github.com/bitfuse)"
     private const val MIN_GAP_MS = 4_000L
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }

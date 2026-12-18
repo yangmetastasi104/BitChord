@@ -1,12 +1,12 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.sources.addon.AddonClient
+import com.music.bitfuse.data.sources.addon.AddonClient
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class SourceUrlNormalizationTest {
     @Test fun preservesTopLevelDomains() {
-        val url = "https://bitchord-hires-addon.vercel.app"
+        val url = "https://bitfuse-hires-addon.vercel.app"
         assertEquals(url, SourceRegistry.normalizeAddonBase(url))
         assertEquals(url, SourceRegistry.normalizeAddonBase("$url/"))
         assertEquals("https://losslessbridge.de.deplexo.com",
@@ -14,7 +14,7 @@ class SourceUrlNormalizationTest {
     }
 
     @Test fun stripsManifestPathNotHostname() {
-        val base = "https://bitchord-hires-addon.vercel.app"
+        val base = "https://bitfuse-hires-addon.vercel.app"
         assertEquals(base, SourceRegistry.normalizeAddonBase("$base/manifest.json"))
         assertEquals(base, SourceRegistry.normalizeAddonBase("$base/MANIFEST.JSON/"))
     }

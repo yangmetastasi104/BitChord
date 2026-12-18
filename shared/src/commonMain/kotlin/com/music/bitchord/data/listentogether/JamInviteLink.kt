@@ -1,4 +1,4 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 /**
  * A party code out of a link, wherever the link came from.
@@ -31,10 +31,10 @@ data class ParsedJamInvite(
  */
 object JamInviteLink {
 
-    const val ORIGIN = "https://bitchord.kushagrasingh.in"
+    const val ORIGIN = "https://bitfuse.kushagrasingh.in"
 
-    const val HOST = "bitchord.kushagrasingh.in"
-    const val CUSTOM_SCHEME = "bitchord"
+    const val HOST = "bitfuse.kushagrasingh.in"
+    const val CUSTOM_SCHEME = "bitfuse"
     const val CUSTOM_HOST = "party"
 
     /**
@@ -64,7 +64,7 @@ object JamInviteLink {
         val query = raw.substringAfter('?', "").substringBefore('#')
         val server = sanitizeServerUrl(queryParam(query, "server"))
 
-        // A custom scheme: `bitchord://party/<CODE>` or `bitchord://party?code=<CODE>`.
+        // A custom scheme: `bitfuse://party/<CODE>` or `bitfuse://party?code=<CODE>`.
         if (scheme == CUSTOM_SCHEME && host == CUSTOM_HOST) {
             val fromPath = path.trim('/').takeIf { it.isNotEmpty() }
             val candidate = fromPath ?: queryParam(query, "code") ?: return null
@@ -72,7 +72,7 @@ object JamInviteLink {
             return ParsedJamInvite(code = code, serverUrl = server)
         }
 
-        // The web domain: `https://bitchord.kushagrasingh.in/invite/<CODE>`.
+        // The web domain: `https://bitfuse.kushagrasingh.in/invite/<CODE>`.
         if (scheme == "https" && host == HOST) {
             val match = INVITE_PATH.matchEntire(path) ?: return null
             return ParsedJamInvite(code = match.groupValues[1].uppercase(), serverUrl = server)

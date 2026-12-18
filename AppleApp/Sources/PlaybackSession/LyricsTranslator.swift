@@ -1,6 +1,6 @@
 import Foundation
 import Observation
-import BitChordShared
+import BitFuseShared
 
 /// Translation and romanisation of the lyric on screen.
 ///

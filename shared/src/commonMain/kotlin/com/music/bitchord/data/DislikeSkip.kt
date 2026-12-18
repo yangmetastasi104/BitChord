@@ -1,6 +1,6 @@
-package com.music.bitchord.data
+package com.music.bitfuse.data
 
-import com.music.bitchord.data.model.LikeStatus
+import com.music.bitfuse.data.model.LikeStatus
 
 /**
  * Whether thumbing a track down should also move the player on.

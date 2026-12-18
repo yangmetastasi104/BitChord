@@ -3,7 +3,7 @@ import Foundation
 import Observation
 import WebKit
 import UIKit
-import BitChordShared
+import BitFuseShared
 
 @MainActor @Observable
 final class DirectListening: NSObject, WKScriptMessageHandler, WKNavigationDelegate {

@@ -1,4 +1,4 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 /** Why an address is not a server address. Each case exists because it can be typed. */
 sealed interface ServerUrlError {

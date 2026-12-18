@@ -1,9 +1,9 @@
-package com.music.bitchord.data.download
+package com.music.bitfuse.data.download
 
-import com.music.bitchord.data.innertube.PlayerBridge
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.DownloadQuality
-import com.music.bitchord.data.sources.SourceBridge
+import com.music.bitfuse.data.innertube.PlayerBridge
+import com.music.bitfuse.data.settings.AppSettings
+import com.music.bitfuse.data.settings.DownloadQuality
+import com.music.bitfuse.data.sources.SourceBridge
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

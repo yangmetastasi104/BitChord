@@ -1,9 +1,9 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.model.HomeFeed
-import com.music.bitchord.data.model.HomeShelf
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.model.ShelfItem
+import com.music.bitfuse.data.model.HomeFeed
+import com.music.bitfuse.data.model.HomeShelf
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.model.ShelfItem
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.CoroutineScope
@@ -71,7 +71,7 @@ object LibraryBridge {
                     page = Innertube.browseContinuation(token)
                 }
                 Innertube.checkSession(generation)
-                com.music.bitchord.data.LikeState.seedLiked(songs.keys)
+                com.music.bitfuse.data.LikeState.seedLiked(songs.keys)
                 callback.onResult(json.encodeToString(ListSerializer(Song.serializer()), songs.values.toList()), null)
             } catch (e: Throwable) {
                 callback.onResult(null, e.message ?: e.toString())

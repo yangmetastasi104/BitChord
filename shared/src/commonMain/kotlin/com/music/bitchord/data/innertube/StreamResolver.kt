@@ -1,9 +1,9 @@
-package com.music.bitchord.data.innertube
-import com.music.bitchord.data.DebugLog
+package com.music.bitfuse.data.innertube
+import com.music.bitfuse.data.DebugLog
 import com.metrolist.innertubex.extraction.StreamResolveException
-import com.music.bitchord.data.http.ProbeResult
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.http.RawHttpBytes
+import com.music.bitfuse.data.http.ProbeResult
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.http.RawHttpBytes
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText

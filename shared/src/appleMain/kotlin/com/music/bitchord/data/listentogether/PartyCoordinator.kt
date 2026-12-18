@@ -1,9 +1,9 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 import kotlin.concurrent.Volatile
-import com.music.bitchord.BuildDefaults
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.InstallId
+import com.music.bitfuse.BuildDefaults
+import com.music.bitfuse.data.settings.AppSettings
+import com.music.bitfuse.data.settings.InstallId
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
 import kotlinx.coroutines.CancellationException
@@ -308,7 +308,7 @@ object PartyCoordinator {
     /**
      * The shareable link for the party this device is in.
      *
-     * A `bitchord://` link rather than the server's web invite, because the listener
+     * A `bitfuse://` link rather than the server's web invite, because the listener
      * is inviting people who have the app: the link opens straight into the join
      * sheet. The server is carried in the link, so the people it reaches do not have
      * to have configured a server of their own to find the party.
@@ -316,7 +316,7 @@ object PartyCoordinator {
     fun inviteLink(): String? {
         val code = membership?.code ?: return null
         val server = JamInviteLink.sanitizeServerUrl(_session.serverBase) ?: return null
-        return "bitchord://party/$code?server=$server"
+        return "bitfuse://party/$code?server=$server"
     }
 
     // ---- The socket --------------------------------------------------------

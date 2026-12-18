@@ -1,8 +1,8 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.http.ProbeResult
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.http.ProbeResult
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -18,8 +18,8 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import com.music.bitchord.data.model.LikeStatus
-import com.music.bitchord.data.model.PlaylistPrivacy
+import com.music.bitfuse.data.model.LikeStatus
+import com.music.bitfuse.data.model.PlaylistPrivacy
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.jsonObject
@@ -30,7 +30,7 @@ import kotlinx.serialization.json.putJsonObject
 import kotlinx.serialization.json.JsonArrayBuilder
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
-import com.music.bitchord.data.http.HttpStatusException
+import com.music.bitfuse.data.http.HttpStatusException
 import kotlin.time.Clock
 import kotlinx.io.IOException
 
@@ -105,7 +105,7 @@ object Innertube {
     private val channelOverride: ChannelSelection? get() = sessionState.load().channel
 
     private fun sessionChanged() {
-        com.music.bitchord.data.LikeState.clear()
+        com.music.bitfuse.data.LikeState.clear()
         StreamResolver.onSessionChanged()
         PlaybackTracker.onSessionChanged()
     }

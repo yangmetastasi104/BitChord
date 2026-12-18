@@ -1,7 +1,7 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.http.HttpStatusException
-import com.music.bitchord.data.http.RawHttpBytes
+import com.music.bitfuse.data.http.HttpStatusException
+import com.music.bitfuse.data.http.RawHttpBytes
 
 /** A response must describe the exact bytes being appended, never a full 200 body. */
 internal fun validateAppendedRange(response: RawHttpBytes, offset: Long, wanted: Long, knownTotal: Long?): Long? {
@@ -10,7 +10,7 @@ internal fun validateAppendedRange(response: RawHttpBytes, offset: Long, wanted:
     requireRange(response.status == 206) { "Server ignored the audio range at $offset" }
     val body = response.body ?: error("Audio range returned no data")
     requireRange(body.isNotEmpty() && body.size.toLong() <= wanted) { "Invalid audio range length at $offset" }
-    requireRange(com.music.bitchord.data.http.ProbeResult(response.status, response.contentType, true).classify() == ProbeVerdict.OK) { "Audio range returned an error document" }
+    requireRange(com.music.bitfuse.data.http.ProbeResult(response.status, response.contentType, true).classify() == ProbeVerdict.OK) { "Audio range returned an error document" }
     val range = response.contentRange?.let { Regex("bytes (\\d+)-(\\d+)/(\\d+)").matchEntire(it.trim()) }
     val total = range?.groupValues?.get(3)?.toLongOrNull() ?: knownTotal
     if (range != null) {

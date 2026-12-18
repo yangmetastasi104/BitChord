@@ -1,6 +1,6 @@
 @file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 import platform.Foundation.NSCachesDirectory
 import platform.Foundation.NSFileManager

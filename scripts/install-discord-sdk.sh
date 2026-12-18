@@ -13,7 +13,7 @@ if [[ ! -f "$archive" ]]; then
     archive="$tmp/sdk.zip"
     # Repository writers can read this draft. Pin the ciphertext before decrypting.
     gh api -H 'Accept: application/octet-stream' \
-        repos/flyingsquirrel0419/BitChord/releases/assets/883699384 > "$tmp/sdk.enc"
+        repos/yangmetastasi104/BitFuse/releases/assets/883699384 > "$tmp/sdk.enc"
     encrypted=d1e3f649d682a0f6da71d92cf75bd3c68094344482adc959e7c7d22b88cda72c
     [[ "$(shasum -a 256 "$tmp/sdk.enc" | cut -d ' ' -f1)" == "$encrypted" ]] || {
         echo "Discord SDK asset checksum mismatch" >&2

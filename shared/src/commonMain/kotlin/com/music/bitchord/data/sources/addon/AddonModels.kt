@@ -1,4 +1,4 @@
-package com.music.bitchord.data.sources.addon
+package com.music.bitfuse.data.sources.addon
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -13,7 +13,7 @@ import kotlinx.serialization.json.intOrNull
  * server exchanges with the app.
  *
  * Everything here is what the *server* says, kept deliberately separate from
- * [com.music.bitchord.data.sources.StreamFormat]: a source's claims and the
+ * [com.music.bitfuse.data.sources.StreamFormat]: a source's claims and the
  * decoder's own measurements are different evidence, and merging them is how a
  * "24-bit 192kHz" badge ends up describing a 16/48 stream.
  */
@@ -43,11 +43,11 @@ data class AddonManifest(
      */
     val checkValidLossless: JsonElement? = null,
     /**
-     * `bitchordAuth` — the addon answers only requests carrying BitChord's
+     * `bitfuseAuth` — the addon answers only requests carrying BitFuse's
      * verification headers. Declaring it here means the first request already
      * carries credentials instead of learning the requirement from a 401.
      */
-    val bitchordAuth: JsonElement? = null,
+    val bitfuseAuth: JsonElement? = null,
 ) {
     /** What the sources screen shows. Never blank, even for a terse manifest. */
     val displayName: String get() = name.ifBlank { id.ifBlank { "Addon" } }
@@ -56,7 +56,7 @@ data class AddonManifest(
 
     val requiresLosslessOutput: Boolean get() = checkValidLossless.asFlag() ?: false
 
-    val requiresBitChordAuth: Boolean get() = bitchordAuth.asFlag() ?: false
+    val requiresBitFuseAuth: Boolean get() = bitfuseAuth.asFlag() ?: false
 
     /**
      * Whether this addon can take a track from a query to audio.

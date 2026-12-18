@@ -14,13 +14,13 @@ struct DirectInvite: Equatable {
     var link: String {
         let fragment = secret.replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "+", with: "-").dropLast()
-        return "bitchord://direct/" + room + "#" + fragment
+        return "bitfuse://direct/" + room + "#" + fragment
     }
 
     init?(_ input: String) {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        let kind = text.hasPrefix("bitchord://direct/open-") ? "open-" : "jam-"
-        let prefix = "bitchord://direct/" + kind
+        let kind = text.hasPrefix("bitfuse://direct/open-") ? "open-" : "jam-"
+        let prefix = "bitfuse://direct/" + kind
         guard text.hasPrefix(prefix), text.utf8.count == prefix.utf8.count + 80 else { return nil }
         let parts = text.dropFirst(prefix.count).split(separator: "#")
         guard parts.count == 2, parts[0].count == 36, UUID(uuidString: String(parts[0])) != nil else { return nil }
@@ -191,15 +191,15 @@ enum DirectFailure: String {
         case .full: return "Try again when someone leaves or choose another party."
         case .audio: return "Check your audio output and rejoin the room."
         case .invite: return "Copy the whole link from the host, including everything after #."
-        case .startup: return "Reopen BitChord and try again. If this continues, send the app diagnostic report."
+        case .startup: return "Reopen BitFuse and try again. If this continues, send the app diagnostic report."
         case .signaling: return "Check your internet connection and try again in a moment."
         case .missing: return "Ask the host to open the room and share the latest invite."
         case .network: return "This network may block direct connections. Switch between Wi-Fi and mobile data."
         case .refused: return "Check that the room has space and you have the latest invite."
-        case .lost: return "Check that the host still has BitChord open, then rejoin."
-        case .timeout: return "Keep BitChord open on both devices. If it happens again, try another network."
+        case .lost: return "Check that the host still has BitFuse open, then rejoin."
+        case .timeout: return "Keep BitFuse open on both devices. If it happens again, try another network."
         case .invalid: return "Check the invite and make sure both devices use the latest build."
-        case .interrupted: return "Return to BitChord and reconnect when you’re ready."
+        case .interrupted: return "Return to BitFuse and reconnect when you’re ready."
         }
     }
 }

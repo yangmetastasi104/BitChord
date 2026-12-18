@@ -1,4 +1,4 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.concurrent.Volatile

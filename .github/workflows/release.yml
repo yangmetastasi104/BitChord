@@ -93,7 +93,7 @@ jobs:
             spec=project-discord.yml
           fi
           (cd AppleApp && xcodegen generate --spec "$spec")
-          BITCHORD_BUILD_REVISION="$(git rev-parse --short=12 HEAD)" scripts/package-ios-ipa.sh "$VERSION" --output-dir build/release
+          BITFUSE_BUILD_REVISION="$(git rev-parse --short=12 HEAD)" scripts/package-ios-ipa.sh "$VERSION" --output-dir build/release
           if [[ "${{ inputs.discord_sdk }}" == true ]]; then
             python3 scripts/verify-discord-ipa.py build/release/*.ipa
           fi
@@ -104,7 +104,7 @@ jobs:
           python3 scripts/prepare-ios-release.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
-          name: BitChord-iOS-${{ inputs.version }}
+          name: BitFuse-iOS-${{ inputs.version }}
           path: build/release/
           retention-days: 14
       - name: Create release
@@ -114,12 +114,12 @@ jobs:
           [[ "$MODE" == draft ]] && flags+=(--draft)
           [[ "$MODE" == prerelease ]] && flags+=(--prerelease)
           tag="v$VERSION"
-          title="BitChord $VERSION"
+          title="BitFuse $VERSION"
           if [[ -n "$PREVIEW_NUMBER" ]]; then
             tag="$tag-rc.$PREVIEW_NUMBER"
             title="$title Preview $PREVIEW_NUMBER"
           fi
-          assets=(build/release/BitChord-*-ios-unsigned.ipa build/release/release.json
+          assets=(build/release/BitFuse-*-ios-unsigned.ipa build/release/release.json
                   build/release/SHA256.txt build/release/INSTALL.md)
           if [[ "$MODE" == publish || "$MODE" == draft ]]; then
             assets+=(build/release/flarestore.json build/release/source.json)

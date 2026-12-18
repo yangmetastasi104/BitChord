@@ -1,12 +1,12 @@
-package com.music.bitchord.data.webdav
+package com.music.bitfuse.data.webdav
 
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.remote.RemoteArtwork
-import com.music.bitchord.data.remote.RemoteSong
-import com.music.bitchord.data.remote.WebDavClient
-import com.music.bitchord.data.remote.WebDavConfig
-import com.music.bitchord.data.remote.WebDavFailure
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.remote.RemoteArtwork
+import com.music.bitfuse.data.remote.RemoteSong
+import com.music.bitfuse.data.remote.WebDavClient
+import com.music.bitfuse.data.remote.WebDavConfig
+import com.music.bitfuse.data.remote.WebDavFailure
+import com.music.bitfuse.data.settings.AppSettings
 
 /**
  * A WebDAV share as [Song] rows, shaped like the on-device library so the same

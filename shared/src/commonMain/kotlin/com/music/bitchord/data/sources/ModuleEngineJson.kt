@@ -1,4 +1,4 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

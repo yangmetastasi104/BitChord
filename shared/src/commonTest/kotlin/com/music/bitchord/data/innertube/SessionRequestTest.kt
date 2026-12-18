@@ -1,7 +1,7 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.http.HttpStatusException
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.http.HttpStatusException
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlin.test.*
@@ -162,7 +162,7 @@ class SessionRequestTest {
             signedIn()
             var calls = 0
             Innertube.musicTransport = { calls++; throw HttpStatusException(401) }
-            assertFailsWith<Innertube.AuthenticationException> { Innertube.createPlaylist("fixture", com.music.bitchord.data.model.PlaylistPrivacy.PRIVATE) }
+            assertFailsWith<Innertube.AuthenticationException> { Innertube.createPlaylist("fixture", com.music.bitfuse.data.model.PlaylistPrivacy.PRIVATE) }
             assertEquals(1, calls)
             assertEquals("SAPISID=synthetic", Innertube.cookie)
         }

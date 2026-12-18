@@ -1,4 +1,4 @@
-package com.music.bitchord.data.library
+package com.music.bitfuse.data.library
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,4 +1,4 @@
-package com.music.bitchord.data.webdav
+package com.music.bitfuse.data.webdav
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf

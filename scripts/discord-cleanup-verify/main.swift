@@ -3,7 +3,7 @@ import Foundation
 @main
 struct Check {
     @MainActor static func main() {
-        let suite = "BitChord.cleanup." + UUID().uuidString
+        let suite = "BitFuse.cleanup." + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set("fixture", forKey: "discord_token")

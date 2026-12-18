@@ -88,7 +88,7 @@ actor ArtistSignatureRepository {
         let url = signature.imageURL
         guard let host = url.host, (retryAfter[host] ?? .distantPast) <= Date() else { return nil }
         var request = URLRequest(url: url, timeoutInterval: 12)
-        request.setValue("BitChord/1.0 (https://github.com/flyingsquirrel0419/BitChord)", forHTTPHeaderField: "User-Agent")
+        request.setValue("BitFuse/1.0 (https://github.com/yangmetastasi104/BitFuse)", forHTTPHeaderField: "User-Agent")
         guard let (data, response) = try? await URLSession.shared.data(for: request),
               let http = response as? HTTPURLResponse else { return nil }
         if http.statusCode == 429 {
@@ -117,7 +117,7 @@ actor ArtistSignatureRepository {
         let host = url.host ?? ""
         guard !Task.isCancelled, (retryAfter[host] ?? .distantPast) <= Date() else { return .failed }
         var request = URLRequest(url: url, timeoutInterval: 12)
-        request.setValue("BitChord/1.0 (https://github.com/flyingsquirrel0419/BitChord)", forHTTPHeaderField: "User-Agent")
+        request.setValue("BitFuse/1.0 (https://github.com/yangmetastasi104/BitFuse)", forHTTPHeaderField: "User-Agent")
         let data: Data
         let response: URLResponse
         do {

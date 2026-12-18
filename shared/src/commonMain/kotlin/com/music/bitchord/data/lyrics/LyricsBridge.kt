@@ -1,6 +1,6 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -228,7 +228,7 @@ object LyricsBridge {
             val romanizedTitle = LyricsTranslation.romanizeText(title) ?: title
             val romanizedArtist = LyricsTranslation.romanizeText(artist) ?: artist
             if (romanizedTitle != title || romanizedArtist != artist) {
-                com.music.bitchord.data.DebugLog.d("lyrics F13: retrying with romanised query '$romanizedTitle' - '$romanizedArtist'")
+                com.music.bitfuse.data.DebugLog.d("lyrics F13: retrying with romanised query '$romanizedTitle' - '$romanizedArtist'")
                 val secondPass = LyricsRepository.lyrics(
                     videoId = "", // videoId was for native; empty forces provider text search
                     title = romanizedTitle,

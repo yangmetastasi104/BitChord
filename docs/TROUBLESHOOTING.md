@@ -1,8 +1,8 @@
 # Troubleshooting
 
-[Documentation](README.md) · [Report an issue](https://github.com/flyingsquirrel0419/BitChord/issues/new/choose)
+[Documentation](README.md) · [Report an issue](https://github.com/yangmetastasi104/BitFuse/issues/new/choose)
 
-Start by recording the BitChord **version and build**, the device model, and the OS version. If updating, also record the previous build that worked. Avoid deleting the app while investigating: that can remove locally stored data.
+Start by recording the BitFuse **version and build**, the device model, and the OS version. If updating, also record the previous build that worked. Avoid deleting the app while investigating: that can remove locally stored data.
 
 | Symptom | First check |
 | --- | --- |

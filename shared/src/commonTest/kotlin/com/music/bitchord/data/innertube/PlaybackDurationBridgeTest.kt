@@ -1,4 +1,4 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 import kotlinx.serialization.json.*
 import kotlin.test.*

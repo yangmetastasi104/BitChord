@@ -1,7 +1,7 @@
-package com.music.bitchord.data.scrobbling
+package com.music.bitfuse.data.scrobbling
 
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull

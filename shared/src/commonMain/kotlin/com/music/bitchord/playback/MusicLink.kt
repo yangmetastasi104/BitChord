@@ -1,4 +1,4 @@
-package com.music.bitchord.playback
+package com.music.bitfuse.playback
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

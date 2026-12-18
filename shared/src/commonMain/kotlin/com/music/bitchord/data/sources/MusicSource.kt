@@ -1,6 +1,6 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.model.Song
+import com.music.bitfuse.data.model.Song
 
 /**
  * Port of upstream `data/sources/MusicSource.kt` — the protocol every source
@@ -90,7 +90,7 @@ data class StreamFormat(
         get() = normalizedCodec in DOLBY_ATMOS_CODECS
 
     /**
-     * Whether the codec is known to be absent from BitChord's native decoder.
+     * Whether the codec is known to be absent from BitFuse's native decoder.
      * Unknown names stay eligible so container probing can make the final call;
      * known unsupported streams must not outrank a source the engine can play.
      */

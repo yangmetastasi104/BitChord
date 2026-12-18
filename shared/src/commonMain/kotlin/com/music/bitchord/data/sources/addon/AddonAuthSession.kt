@@ -1,8 +1,8 @@
-package com.music.bitchord.data.sources.addon
+package com.music.bitfuse.data.sources.addon
 
-import com.music.bitchord.data.crypto.Sha256
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.settings.PlatformSettings
+import com.music.bitfuse.data.crypto.Sha256
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.settings.PlatformSettings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -70,7 +70,7 @@ internal object AddonAuthSession {
                 drop(current)
             }
         }
-        throw AddonException("BitChord couldn't use this device's secure key store")
+        throw AddonException("BitFuse couldn't use this device's secure key store")
     }
 
     suspend fun hasCredentials(): Boolean = runCatching { sessionFor(rejectedToken = null) }.isSuccess
@@ -103,7 +103,7 @@ internal object AddonAuthSession {
                 Refusal(e.message ?: "Verification refused", nowMs() + e.backoffMs, transient = false)
                     .also { refusal = it }.raise()
             } catch (e: Exception) {
-                Refusal("Couldn't reach BitChord's addon verification service", nowMs() + AddonAuth.TRANSIENT_BACKOFF_MS, transient = true)
+                Refusal("Couldn't reach BitFuse's addon verification service", nowMs() + AddonAuth.TRANSIENT_BACKOFF_MS, transient = true)
                     .also { refusal = it }.raise()
             }
             refusal = null
@@ -194,7 +194,7 @@ internal object AddonAuthSession {
         // Fixable by updating rather than waiting: check again soon after.
         val backoff = if (error?.error == "outdated_app") AddonAuth.TRANSIENT_BACKOFF_MS else AddonAuth.REFUSED_BACKOFF_MS
         throw AttestRefused(
-            "BitChord couldn't verify this device: " + (error?.message?.ifBlank { null } ?: "HTTP ${response.status}"),
+            "BitFuse couldn't verify this device: " + (error?.message?.ifBlank { null } ?: "HTTP ${response.status}"),
             backoff,
         )
     }

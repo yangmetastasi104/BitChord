@@ -1,9 +1,9 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.PlatformSettings
-import com.music.bitchord.data.sources.addon.AddonClient
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.settings.AppSettings
+import com.music.bitfuse.data.settings.PlatformSettings
+import com.music.bitfuse.data.sources.addon.AddonClient
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -41,7 +41,7 @@ import kotlin.random.Random
  */
 object SourceRegistry {
 
-    private const val TAG = "BitChord"
+    private const val TAG = "BitFuse"
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
     private val refreshStorage = SourceRefreshStorage(PlatformSettings::readSecret, PlatformSettings::writeSecret)
     private val listStorage = SourceListStorage(

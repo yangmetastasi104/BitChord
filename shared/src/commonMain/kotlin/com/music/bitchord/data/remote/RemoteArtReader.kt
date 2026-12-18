@@ -1,6 +1,6 @@
-package com.music.bitchord.data.remote
+package com.music.bitfuse.data.remote
 
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.http.Http
 
 /**
  * [EmbeddedArt] backends: somewhere to read a remote file's front from.

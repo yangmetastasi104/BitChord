@@ -1,4 +1,4 @@
-package com.music.bitchord.data.settings
+package com.music.bitfuse.data.settings
 
 import kotlinx.serialization.json.*
 import kotlinx.coroutines.CoroutineScope
@@ -10,11 +10,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import com.music.bitchord.data.library.LocalMusicSort
-import com.music.bitchord.data.library.LocalViewType
-import com.music.bitchord.data.lyrics.LyricsSource
-import com.music.bitchord.data.lyrics.normalizePaxSenixApiKey
-import com.music.bitchord.data.remote.WebDavConfig
+import com.music.bitfuse.data.library.LocalMusicSort
+import com.music.bitfuse.data.library.LocalViewType
+import com.music.bitfuse.data.lyrics.LyricsSource
+import com.music.bitfuse.data.lyrics.normalizePaxSenixApiKey
+import com.music.bitfuse.data.remote.WebDavConfig
 
 /** Providers enabled for a fresh install; explicit saved choices are handled separately. */
 internal fun defaultEnabledLyricsSources(): Set<LyricsSource> =
@@ -53,8 +53,8 @@ enum class AudioQuality(val maxKbps: Int, val label: String) {
      * [HIGH] the addon is worth a look; at [LOSSLESS] it is the only thing that
      * can answer at all.
      */
-    fun permits(kind: com.music.bitchord.data.sources.SourceKind): Boolean = when (this) {
-        LOW, MEDIUM -> kind == com.music.bitchord.data.sources.SourceKind.YOUTUBE
+    fun permits(kind: com.music.bitfuse.data.sources.SourceKind): Boolean = when (this) {
+        LOW, MEDIUM -> kind == com.music.bitfuse.data.sources.SourceKind.YOUTUBE
         HIGH -> !kind.canServeLossless
         LOSSLESS -> true
     }
@@ -759,7 +759,7 @@ object AppSettings {
     }
 
     /**
-     * Keep downloads in Music/BitChord where other music apps can see them.
+     * Keep downloads in Music/BitFuse where other music apps can see them.
      * Off keeps downloads in this app's private storage.
      */
     private val _exportDownloads = MutableStateFlow(settings.getBoolean("export_downloads", false))

@@ -2,12 +2,12 @@
 // It holds only live public listings. Browsers make a one-shot request and
 // close. Private rooms never contact it and have a separate ID namespace.
 "use strict";
-const directoryID = "bitchord-public-rooms-v1";
+const directoryID = "bitfuse-public-rooms-v1";
 const peerOptions = () => ({secure:true, config:{iceServers:[{urls:"stun:stun.l.google.com:19302"}]}});
 let stopListing, stopBrowse;
 function publicRow(row, id) {
     if (!row || !/^open-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id) ||
-        typeof row.link !== "string" || !row.link.startsWith("bitchord://direct/"+id+"#") ||
+        typeof row.link !== "string" || !row.link.startsWith("bitfuse://direct/"+id+"#") ||
         !/^[A-Za-z0-9_-]{43}$/.test(row.link.split("#")[1]) || row.link.length !== 103 ||
         typeof row.name !== "string" || !row.name.trim() || row.name.length>80 ||
         !Number.isInteger(row.limit) || row.limit<2 || row.limit>99 ||

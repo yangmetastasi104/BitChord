@@ -1,4 +1,4 @@
-package com.music.bitchord.data.settings
+package com.music.bitfuse.data.settings
 
 /**
  * How well a settings section matched a search query.

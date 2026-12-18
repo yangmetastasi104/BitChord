@@ -1,6 +1,6 @@
-package com.music.bitchord.data.settings
+package com.music.bitfuse.data.settings
 
-import com.music.bitchord.data.sources.PlaybackCodecCapabilities
+import com.music.bitfuse.data.sources.PlaybackCodecCapabilities
 import kotlin.test.*
 
 class AppleSettingsParityTest {

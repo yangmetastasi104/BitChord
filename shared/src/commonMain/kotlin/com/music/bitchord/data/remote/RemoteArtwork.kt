@@ -1,4 +1,4 @@
-package com.music.bitchord.data.remote
+package com.music.bitfuse.data.remote
 
 /**
  * A track's cover, when it is a picture filed beside it.

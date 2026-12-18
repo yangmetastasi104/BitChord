@@ -1,6 +1,6 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.http.Http
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -83,7 +83,7 @@ object LyricsTranslation {
 
     private const val MAX_BATCH_CHARS = 3_500
     private const val MAX_PARALLEL_REQUESTS = 2
-    private const val TRANSLATION_AGENT = "BitChord/1.6.1"
+    private const val TRANSLATION_AGENT = "BitFuse/1.6.1"
 
     private val markerRegex = Regex("[^]*")
     private val json = Json { ignoreUnknownKeys = true }

@@ -36,7 +36,7 @@ async function test() {
             if (!cloud) await page.setBypassCSP(true);
             await page.goto(url);
             if (host !== null) {
-                const link = name ? "bitchord://direct/"+target+"#"+Buffer.from(key,"base64").toString("base64url") : "";
+                const link = name ? "bitfuse://direct/"+target+"#"+Buffer.from(key,"base64").toString("base64url") : "";
                 await page.evaluate((...args)=>start(...args),target,key,host,name ? 2 : 99,name,link);
             }
             return page;

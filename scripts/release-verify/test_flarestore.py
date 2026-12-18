@@ -14,14 +14,14 @@ class FlareStoreTest(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        self.ipa = self.root / 'BitChord-1.2.3-build51-ios-unsigned.ipa'
+        self.ipa = self.root / 'BitFuse-1.2.3-build51-ios-unsigned.ipa'
         self.source = self.root / 'source.json'
         self.feed = self.root / 'flarestore.json'
         with zipfile.ZipFile(self.ipa, 'w') as archive:
-            archive.writestr('Payload/BitChord.app/Info.plist', plistlib.dumps({
-                'CFBundleIdentifier': 'app.bitchord.BitChord',
+            archive.writestr('Payload/BitFuse.app/Info.plist', plistlib.dumps({
+                'CFBundleIdentifier': 'com.music.bitfuse',
                 'CFBundleShortVersionString': '1.2.3', 'CFBundleVersion': '51',
-                'MinimumOSVersion': '18.1', 'BitChordRevision': 'abcde1234567',
+                'MinimumOSVersion': '18.1', 'BitFuseRevision': 'abcde1234567',
                 'NSMotionUsageDescription': 'Headphone motion',
             }))
         self.notes = self.root / '1.2.3.md'
@@ -30,13 +30,13 @@ class FlareStoreTest(unittest.TestCase):
                     '--version', '1.2.3', '--output-dir', str(self.root), '--release-notes', str(self.notes)]
 
     def test_stable_source_matches_package(self):
-        subprocess.run(self.cmd + ['--stable-repository', 'example/BitChord',
+        subprocess.run(self.cmd + ['--stable-repository', 'example/BitFuse',
                                   '--release-date', '2026-12-14'], check=True)
         feed = json.loads(self.feed.read_text())
-        self.assertEqual(feed['sourceURL'], 'https://github.com/example/BitChord/releases/latest/download/flarestore.json')
+        self.assertEqual(feed['sourceURL'], 'https://github.com/example/BitFuse/releases/latest/download/flarestore.json')
         app, = feed['apps']
         version, = app['versions']
-        self.assertEqual(app['bundleIdentifier'], 'app.bitchord.BitChord')
+        self.assertEqual(app['bundleIdentifier'], 'com.music.bitfuse')
         self.assertEqual(app['appPermissions']['privacy'], {'NSMotionUsageDescription': 'Headphone motion'})
         self.assertEqual(version['localizedDescription'], self.notes.read_text(encoding='utf-8').strip())
         self.assertEqual(app['versionDescription'], version['localizedDescription'])
@@ -47,21 +47,21 @@ class FlareStoreTest(unittest.TestCase):
         self.assertEqual(version['minOSVersion'], '18.1')
         self.assertEqual(version['size'], self.ipa.stat().st_size)
         self.assertEqual(version['sha256'], hashlib.sha256(self.ipa.read_bytes()).hexdigest())
-        self.assertEqual(version['downloadURL'], f'https://github.com/example/BitChord/releases/download/v1.2.3/{self.ipa.name}')
+        self.assertEqual(version['downloadURL'], f'https://github.com/example/BitFuse/releases/download/v1.2.3/{self.ipa.name}')
         for key in ['downloadURL', 'size', 'version']:
             self.assertEqual(app[key], version[key])
 
     def test_sideloading_source_tracks_the_same_release(self):
-        subprocess.run(self.cmd + ['--stable-repository', 'example/BitChord'], check=True)
+        subprocess.run(self.cmd + ['--stable-repository', 'example/BitFuse'], check=True)
         source = json.loads(self.source.read_text())
         flarestore = json.loads(self.feed.read_text())
-        self.assertEqual(source.pop('sourceURL'), 'https://github.com/example/BitChord/releases/latest/download/source.json')
+        self.assertEqual(source.pop('sourceURL'), 'https://github.com/example/BitFuse/releases/latest/download/source.json')
         flarestore.pop('sourceURL')
         self.assertEqual(source, flarestore)
 
     def test_empty_notes_rejected_for_stable_feeds(self):
         self.notes.write_text('  ')
-        result = subprocess.run(self.cmd + ['--stable-repository', 'example/BitChord'], capture_output=True)
+        result = subprocess.run(self.cmd + ['--stable-repository', 'example/BitFuse'], capture_output=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(self.source.exists())
         self.assertFalse(self.feed.exists())
@@ -74,7 +74,7 @@ class FlareStoreTest(unittest.TestCase):
 
     def test_rejects_mismatched_build(self):
         self.ipa.rename(self.root / self.ipa.name.replace('build51', 'build52'))
-        result = subprocess.run(self.cmd + ['--stable-repository', 'example/BitChord'], capture_output=True)
+        result = subprocess.run(self.cmd + ['--stable-repository', 'example/BitFuse'], capture_output=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(self.feed.exists())
         self.assertFalse(self.source.exists())

@@ -15,7 +15,7 @@ struct AutomixAccelerator: Sendable {
 }
 
 private let automixModelLog = OSLog(
-    subsystem: Bundle.main.bundleIdentifier ?? "com.bitchord.app",
+    subsystem: Bundle.main.bundleIdentifier ?? "com.bitfuse.app",
     category: "Automix"
 )
 
@@ -36,7 +36,7 @@ private let automixModelLog = OSLog(
 /// hash is recomputed on this device, so neither a moved tag nor a truncated
 /// transfer can put a bad graph in the analyzer.
 ///
-/// Deliberately free of `BitChordShared` and SwiftUI:
+/// Deliberately free of `BitFuseShared` and SwiftUI:
 /// `scripts/check-models.sh` compiles this file alone with the real network and
 /// real hashing, and a file that can only be exercised from inside the app is a
 /// file whose download logic is only ever tested by hand. Policy that belongs to
@@ -82,7 +82,7 @@ final class AutomixModelStore {
             byteCount: 23_478_460,
             sha256: "9f10e5efa37d3e120da2121141825fe54b23b487b32dd25a54f89039fd8f85cb",
             // The owner's release asset; the tag is the pin, not a branch.
-            url: URL(string: "https://github.com/bagumamartin/BitChord/releases/download/model-beat-this-final0-v1/beat_this_full_int8.onnx")!
+            url: URL(string: "https://github.com/bagumamartin/BitFuse/releases/download/model-beat-this-final0-v1/beat_this_full_int8.onnx")!
         )
 
         // Core ML compilation of the same Beat This! final0 checkpoint (CPJKU,
@@ -100,7 +100,7 @@ final class AutomixModelStore {
             byteCount: 18_826_124,
             sha256: "cd00f20bd602f4d1532f0b683fe418f278affead3494f954032039d902b5b88f",
             // The owner's release asset; the tag is the pin, not a branch.
-            url: URL(string: "https://github.com/bagumamartin/BitChord/releases/download/model-beat-this-final0-coreml-v2/beat_this_final0_coreml.aar")!
+            url: URL(string: "https://github.com/bagumamartin/BitFuse/releases/download/model-beat-this-final0-coreml-v2/beat_this_final0_coreml.aar")!
         )
 
         /// The compiled bundle this archive yields. Kept next to the archive so
@@ -122,7 +122,7 @@ final class AutomixModelStore {
             byteCount: 23_209_009,
             sha256: "7eba6bebce0cc2e2d3b5c0e490a8074e66ce27f64170c6802b245740dcaf21ef",
             // The owner's release asset; the tag is the pin, not a branch.
-            url: URL(string: "https://github.com/bagumamartin/BitChord/releases/download/model-umxhq-vocals-v1/vocals_umxhq_int8.onnx")!
+            url: URL(string: "https://github.com/bagumamartin/BitFuse/releases/download/model-umxhq-vocals-v1/vocals_umxhq_int8.onnx")!
         )
     }
 
@@ -228,7 +228,7 @@ final class AutomixModelStore {
     static var defaultDirectory: URL {
         let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return root.appendingPathComponent("BitChord/Models", isDirectory: true)
+        return root.appendingPathComponent("BitFuse/Models", isDirectory: true)
     }
 
     /// One session per transfer, because a `URLSessionDataTask` takes its delegate
@@ -1038,7 +1038,7 @@ final class AutomixModelStore {
     /// invalidate the compiled model, and the verified bytes are the repair.
     nonisolated static func compileCoreMLArchive(from archive: URL, to destination: URL) -> Bool {
         let work = FileManager.default.temporaryDirectory
-            .appendingPathComponent("bitchord-coreml-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bitfuse-coreml-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: work) }
         do {
             try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)

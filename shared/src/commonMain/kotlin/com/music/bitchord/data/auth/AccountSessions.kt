@@ -1,6 +1,6 @@
-package com.music.bitchord.data.auth
+package com.music.bitfuse.data.auth
 
-import com.music.bitchord.data.crypto.Sha256
+import com.music.bitfuse.data.crypto.Sha256
 import kotlinx.serialization.Serializable
 
 /**

@@ -1,6 +1,6 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.http.Http
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -23,7 +23,7 @@ object SimpMusicLyrics {
     }
 
     /** Keep a provider-wide 403 distinct from a track miss so the UI can explain it. */
-    internal fun parseResponse(response: com.music.bitchord.data.http.RawHttpText, durationMs: Long): List<LyricLineDto>? {
+    internal fun parseResponse(response: com.music.bitfuse.data.http.RawHttpText, durationMs: Long): List<LyricLineDto>? {
         if (response.status == 403) throw SimpMusicBlockedException()
         if (response.status !in 200..299) return null
         return response.body?.let { parse(it, durationMs) }

@@ -1,6 +1,6 @@
-package com.music.bitchord.data.sources.addon
+package com.music.bitfuse.data.sources.addon
 
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.http.Http
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.prepareRequest

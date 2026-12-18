@@ -1,8 +1,8 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.sources.addon.AddonManifest
-import com.music.bitchord.data.sources.addon.AddonStream
-import com.music.bitchord.data.sources.addon.AddonTrack
+import com.music.bitfuse.data.sources.addon.AddonManifest
+import com.music.bitfuse.data.sources.addon.AddonStream
+import com.music.bitfuse.data.sources.addon.AddonTrack
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -16,7 +16,7 @@ class AddonCompatibilityTest {
 
     @Test fun resourcesOnlyManifestIsPlayable() {
         val manifest = json.decodeFromString<AddonManifest>("""{
-            "id":"dev.akira.bitchord-hires",
+            "id":"dev.akira.bitfuse-hires",
             "resources":["search","stream"],
             "checkValidLossless":1,"allowDownloads":1
         }""")

@@ -1,8 +1,8 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.model.SearchHit
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.model.SearchHit
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

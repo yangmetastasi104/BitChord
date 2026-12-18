@@ -1,4 +1,4 @@
-package com.music.bitchord.data.http
+package com.music.bitfuse.data.http
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
@@ -24,7 +24,7 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsBytes
 import io.ktor.client.statement.bodyAsChannel
 import io.ktor.client.statement.bodyAsText
-import com.music.bitchord.data.innertube.PlayerClient
+import com.music.bitfuse.data.innertube.PlayerClient
 import io.ktor.http.ContentType
 import io.ktor.http.HttpMethod
 import io.ktor.http.Parameters
@@ -79,7 +79,7 @@ import platform.Foundation.valueForHTTPHeaderField
 actual object Http {
 
     private val cookieJar: NSHTTPCookieStorage =
-        NSHTTPCookieStorage.sharedCookieStorageForGroupContainerIdentifier("group.app.bitchord.BitChord").also { jar ->
+        NSHTTPCookieStorage.sharedCookieStorageForGroupContainerIdentifier("group.com.music.bitfuse").also { jar ->
             // Builds before 1.0.8 let YouTube's identity cookies settle here and
             // in the process-wide store the Swift side's requests used.
             listOf(jar, NSHTTPCookieStorage.sharedHTTPCookieStorage).forEach { store ->
@@ -118,7 +118,7 @@ actual object Http {
         followRedirects = false
     }.apply {
         plugin(HttpSend).intercept { initial ->
-            if (initial.attributes.getOrNull(com.music.bitchord.data.sources.addon.AddonSessionTransport.noRedirects) == true) {
+            if (initial.attributes.getOrNull(com.music.bitfuse.data.sources.addon.AddonSessionTransport.noRedirects) == true) {
                 return@intercept execute(initial)
             }
             var request = initial

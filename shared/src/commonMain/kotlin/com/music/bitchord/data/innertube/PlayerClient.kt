@@ -1,4 +1,4 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 /**
  * Port of upstream `data/innertube/PlayerClient.kt` — one client identity for

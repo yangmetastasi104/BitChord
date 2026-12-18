@@ -1,4 +1,4 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 /** Turns parsed lines back into the text of an LRC file. Word timings dropped. */
 internal fun List<LyricLineDto>.toLrc(): String {
@@ -9,7 +9,7 @@ internal fun List<LyricLineDto>.toLrc(): String {
 private fun LyricLineDto.flattened(): String =
     background?.let { (text + " " + it.text).trim() } ?: text
 
-internal const val WORD_LYRICS_FIELD = "BITCHORD_LYRICS"
+internal const val WORD_LYRICS_FIELD = "BITFUSE_LYRICS"
 
 internal fun List<LyricLineDto>.toEnhancedLrc(): String {
     if (isEmpty()) return ""

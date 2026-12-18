@@ -1,4 +1,4 @@
-package com.music.bitchord.data.settings
+package com.music.bitfuse.data.settings
 
 import platform.Foundation.NSUserDefaults
 import kotlin.concurrent.Volatile

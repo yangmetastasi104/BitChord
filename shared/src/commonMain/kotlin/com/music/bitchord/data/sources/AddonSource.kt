@@ -1,12 +1,12 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.sources.addon.AddonClient
-import com.music.bitchord.data.sources.addon.AddonNotFound
-import com.music.bitchord.data.sources.addon.AddonStream
-import com.music.bitchord.data.sources.addon.AddonTrack
-import com.music.bitchord.data.sources.addon.AddonUnavailable
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.sources.addon.AddonClient
+import com.music.bitfuse.data.sources.addon.AddonNotFound
+import com.music.bitfuse.data.sources.addon.AddonStream
+import com.music.bitfuse.data.sources.addon.AddonTrack
+import com.music.bitfuse.data.sources.addon.AddonUnavailable
 
 /**
  * Port of upstream `data/sources/AddonSource.kt` — an addon server, expressed

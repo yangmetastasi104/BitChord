@@ -1,6 +1,6 @@
-package com.music.bitchord.playback
+package com.music.bitfuse.playback
 
-import com.music.bitchord.data.model.Song
+import com.music.bitfuse.data.model.Song
 
 /**
  * Port of upstream `playback/QueueBuilder.kt` — pure logic, unchanged. The

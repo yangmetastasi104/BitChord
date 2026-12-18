@@ -1,6 +1,6 @@
-package com.music.bitchord.playback
+package com.music.bitfuse.playback
 
-import com.music.bitchord.data.settings.AppSettings
+import com.music.bitfuse.data.settings.AppSettings
 import kotlinx.serialization.json.*
 import kotlin.test.*
 

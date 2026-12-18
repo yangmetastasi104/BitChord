@@ -6,7 +6,7 @@
 
 <img src="artwork/readme/icon.png" width="88" alt="">
 
-# BitChord
+# BitFuse
 
 **Cliente de código abierto para YouTube Music en iPhone y iPad**
 
@@ -15,7 +15,7 @@ Busca, explora y reproduce música de YouTube Music. Escucha también tus descar
 [![iOS y iPadOS 18 o posterior](https://img.shields.io/badge/iOS_%26_iPadOS-18%2B-30363D?style=flat-square&logo=apple)](#instalación)
 [![GPL v3](https://img.shields.io/badge/License-GPLv3-30363D?style=flat-square)](LICENSE)
 
-<a href="https://github.com/flyingsquirrel0419/BitChord/releases/latest"><img src="artwork/readme/download-ios.svg" width="195" alt="Descargar BitChord para iPhone y iPad"></a>
+<a href="https://github.com/yangmetastasi104/BitFuse/releases/latest"><img src="artwork/readme/download-ios.svg" width="195" alt="Descargar BitFuse para iPhone y iPad"></a>
 
 [**Funciones**](#funciones) · [Instalación](#instalación) · [Compilar desde el código fuente](#compilar-desde-el-código-fuente) · [Documentación](docs/README.md)
 
@@ -47,9 +47,9 @@ Busca, explora y reproduce música de YouTube Music. Escucha también tus descar
 
 ## Instalación
 
-1. En la [última versión](https://github.com/flyingsquirrel0419/BitChord/releases/latest), abre **Assets** y descarga el archivo que termina en `-ios-unsigned.ipa`. Necesitas iOS o iPadOS 18 o posterior.
+1. En la [última versión](https://github.com/yangmetastasi104/BitFuse/releases/latest), abre **Assets** y descarga el archivo que termina en `-ios-unsigned.ipa`. Necesitas iOS o iPadOS 18 o posterior.
 2. Firma e instala el archivo IPA con [AltStore](https://altstore.io), [SideStore](https://sidestore.io) o [Sideloadly](https://sideloadly.io). Si el dispositivo lo solicita, marca el perfil del desarrollador como de confianza.
-3. Abre BitChord, busca una canción y reprodúcela. Iniciar sesión con Google es opcional.
+3. Abre BitFuse, busca una canción y reprodúcela. Iniciar sesión con Google es opcional.
 
 <details>
 <summary>Actualizaciones, firma y iCloud</summary>
@@ -63,33 +63,33 @@ Para conservar tus datos, instala la nueva IPA sobre la aplicación existente co
 En un Mac con Apple Silicon, instala Xcode 27 con sus herramientas de línea de comandos, XcodeGen, JDK 21, Rust mediante rustup y CMake. Consulta el [flujo de publicación para iOS](.github/workflows/release.yml).
 
 ```sh
-git clone https://github.com/flyingsquirrel0419/BitChord.git
-cd BitChord
+git clone https://github.com/yangmetastasi104/BitFuse.git
+cd BitFuse
 rustup target add aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim
 ./scripts/build-native-core.sh
 ./scripts/build-shared-framework.sh
 (cd AppleApp && xcodegen generate --spec project.yml)
-open AppleApp/BitChord.xcodeproj
+open AppleApp/BitFuse.xcodeproj
 ```
 
-En Xcode, selecciona el esquema **BitChord** y un iPhone, un iPad o un simulador de Apple Silicon. Para un dispositivo físico, configura el equipo de desarrollo y el App Group tanto en la app como en el widget desde **Signing & Capabilities**.
+En Xcode, selecciona el esquema **BitFuse** y un iPhone, un iPad o un simulador de Apple Silicon. Para un dispositivo físico, configura el equipo de desarrollo y el App Group tanto en la app como en el widget desde **Signing & Capabilities**.
 
 El framework compartido se compila en modo Debug de forma predeterminada. Para Release, ejecuta `CONFIG=release ./scripts/build-shared-framework.sh`. Si modificas `shared/` o `native-core/`, vuelve a compilar el framework correspondiente. Consulta la [guía de publicación](APPLE_RELEASES.md).
 
 ## Cómo contribuir
 
-[Informar de un error o proponer una función](https://github.com/flyingsquirrel0419/BitChord/issues/new/choose) · [Abrir una solicitud de cambios](https://github.com/flyingsquirrel0419/BitChord/compare) · [Guía de contribución](CONTRIBUTING.md)
+[Informar de un error o proponer una función](https://github.com/yangmetastasi104/BitFuse/issues/new/choose) · [Abrir una solicitud de cambios](https://github.com/yangmetastasi104/BitFuse/compare) · [Guía de contribución](CONTRIBUTING.md)
 
-Si falla la reproducción, indica cómo reproducir el problema, el modelo del dispositivo, la versión del sistema, la versión y el número de compilación de BitChord y la salida de audio. Revisa el informe de **Diagnostic Reports** en Ajustes antes de compartirlo.
+Si falla la reproducción, indica cómo reproducir el problema, el modelo del dispositivo, la versión del sistema, la versión y el número de compilación de BitFuse y la salida de audio. Revisa el informe de **Diagnostic Reports** en Ajustes antes de compartirlo.
 
 ## Créditos
 
-Este proyecto se basa en la [adaptación de Martin BAGUMA para Apple](https://github.com/bagumamartin/BitChord) de [BitChord de Kushagra Singh y sus colaboradores](https://github.com/kushagrasinghx/BitChord). Consulta los [créditos y avisos de autoría](README.md#credits) y el [origen de las capturas](artwork/Sources.md).
+Este proyecto se basa en la [adaptación de Martin BAGUMA para Apple](https://github.com/bagumamartin/BitFuse) de [BitFuse de Kushagra Singh y sus colaboradores](https://github.com/kushagrasinghx/BitFuse). Consulta los [créditos y avisos de autoría](README.md#credits) y el [origen de las capturas](artwork/Sources.md).
 
 ## Licencia y aviso legal
 
-BitChord es un cliente independiente y no oficial, sin afiliación ni respaldo de YouTube o Google.
+BitFuse es un cliente independiente y no oficial, sin afiliación ni respaldo de YouTube o Google.
 
 Se distribuye bajo la [GNU GPL v3.0](LICENSE). Algunos componentes tienen condiciones adicionales. Consulta los [avisos de terceros](THIRD_PARTY_NOTICES.md), las [licencias](LICENSES/), las [licencias de audio](AppleApp/Resources/AudioLicenses/) y las cabeceras del código. Las licencias también están en Ajustes y el código de cada versión en su etiqueta de Git.
 
-BitChord no aloja un catálogo musical ni concede derechos sobre el contenido. Respeta las leyes de derechos de autor y las condiciones de cada servicio. La disponibilidad y la publicidad pueden cambiar. El software se ofrece sin garantía.
+BitFuse no aloja un catálogo musical ni concede derechos sobre el contenido. Respeta las leyes de derechos de autor y las condiciones de cada servicio. La disponibilidad y la publicidad pueden cambiar. El software se ofrece sin garantía.

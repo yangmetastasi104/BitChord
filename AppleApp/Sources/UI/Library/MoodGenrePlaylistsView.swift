@@ -4,7 +4,7 @@ import AppKit
 #else
 import UIKit
 #endif
-import BitChordShared
+import BitFuseShared
 import UniformTypeIdentifiers
 
 /// The playlists behind one mood or genre category — upstream

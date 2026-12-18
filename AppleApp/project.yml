@@ -1,10 +1,10 @@
 # xcodegen spec — app target + WidgetKit extension target, shared App Group
 # entitlement (spec §0, §9). Generate with: xcodegen generate
-# Deployment targets sit at the UI spec's floor (bitchord-apple-ui-spec.md §9):
+# Deployment targets sit at the UI spec's floor (bitfuse-apple-ui-spec.md §9):
 # iOS 18 / macOS 15 unlock Tab, TabSection, .tabViewStyle(.sidebarAdaptable),
 # Tab(role: .search) and MeshGradient. iOS 26 / macOS 26-only chrome
 # (.tabViewBottomAccessory, Liquid Glass) is availability-gated at call sites.
-name: BitChord
+name: BitFuse
 attributes:
   LastUpgradeCheck: "1520"
 options:
@@ -20,9 +20,9 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5"
-    MARKETING_VERSION: "1.1.2"
-    CURRENT_PROJECT_VERSION: "71"
-    BITCHORD_BUILD_REVISION: "unknown"
+    MARKETING_VERSION: "1.9.2"
+    CURRENT_PROJECT_VERSION: "37"
+    BITFUSE_BUILD_REVISION: "unknown"
     # Typed asset symbols (Image(.bchHome)) — Xcode 15+ asset codegen.
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "YES"
     # String Catalog localization (upstream ships 19 locales; translations
@@ -34,16 +34,16 @@ settings:
     # The spec (§0) ports arm64 targets only: iosArm64, iosSimulatorArm64,
     # macosArm64. Generic iOS Simulator destinations otherwise attempt a
     # universal arm64+x86_64 build, which cannot link against the arm64-only
-    # BitChordShared / NativeCoreFFI slices.
+    # BitFuseShared / NativeCoreFFI slices.
     EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
     EXCLUDED_ARCHS[sdk=macosx*]: x86_64
 targets:
-  BitChord:
+  BitFuse:
     type: application
     supportedDestinations: [iOS]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.bitchord.BitChord
+        PRODUCT_BUNDLE_IDENTIFIER: com.music.bitfuse
         # The Mac executable lives in Contents/MacOS while embedded frameworks
         # live in Contents/Frameworks; the iOS default runpath omits this parent.
         LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]: "$(inherited) @executable_path/../Frameworks"
@@ -54,11 +54,6 @@ targets:
         excludes:
           - "Widget/**"
       - path: Assets.xcassets
-      # Icon Composer app icon (Liquid Glass, with dark/tinted/clear modes on
-      # OS 26+). Same name as the asset-catalog AppIcon, which older systems use.
-      - path: AppIcon.icon
-        type: file
-        buildPhase: resources
       # UniFFI-generated NativeCore.swift lands here via scripts/build-native-core.sh.
       - path: Generated
         optional: true
@@ -74,9 +69,9 @@ targets:
         type: folder
         buildPhase: resources
     dependencies:
-      - target: BitChordWidget
+      - target: BitFuseWidget
         embed: true
-      - framework: Frameworks/BitChordShared.xcframework
+      - framework: Frameworks/BitFuseShared.xcframework
         embed: true
       - framework: Frameworks/NativeCoreFFI.xcframework
         embed: true
@@ -89,22 +84,22 @@ targets:
         weak: true
       - sdk: Speech.framework
     info:
-      path: BitChord-Info.plist
+      path: BitFuse-Info.plist
       properties:
-        CFBundleDisplayName: BitChord
+        CFBundleDisplayName: BitFuse
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        BitChordRevision: "$(BITCHORD_BUILD_REVISION)"
+        BitFuseRevision: "$(BITFUSE_BUILD_REVISION)"
         LSApplicationCategoryType: public.app-category.music
         CFBundleURLTypes:
-          - CFBundleURLName: app.bitchord.BitChord
-            CFBundleURLSchemes: [bitchord]
+          - CFBundleURLName: com.music.bitfuse
+            CFBundleURLSchemes: [bitfuse]
         # Handoff of playback: the activity type the payload is carried in. The
         # system only launches this app for an activity it has been told about,
         # so the type is declared here as well as written in
         # `PlaybackHandoffPayload.activityType`.
         NSUserActivityTypes:
-          - app.bitchord.playback
+          - app.bitfuse.playback
         UIBackgroundModes:
           - audio
         UISupportedInterfaceOrientations:
@@ -118,11 +113,11 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         UILaunchScreen: {}
-        NSMotionUsageDescription: BitChord uses headphone motion to keep its spatial effect anchored when you turn your head.
-        NSPhotoLibraryAddUsageDescription: BitChord saves the lyric share cards you choose to add to Photos.
-        NSSpeechRecognitionUsageDescription: BitChord uses on-device speech recognition to align fetched lyrics with the playing audio. Audio is not sent to a server for alignment.
+        NSMotionUsageDescription: BitFuse uses headphone motion to keep its spatial effect anchored when you turn your head.
+        NSPhotoLibraryAddUsageDescription: BitFuse saves the lyric share cards you choose to add to Photos.
+        NSSpeechRecognitionUsageDescription: BitFuse uses on-device speech recognition to align fetched lyrics with the playing audio. Audio is not sent to a server for alignment.
     entitlements:
-      path: BitChord.entitlements
+      path: BitFuse.entitlements
       properties:
         # Dev-build note: sandbox disabled so the NSOpenPanel runs in-process
         # (remote-hosted sandboxed panels cannot be driven by automated UI
@@ -133,29 +128,29 @@ targets:
         com.apple.security.network.client: true
         com.apple.security.files.user-selected.read-write: true
         com.apple.security.application-groups:
-          - group.app.bitchord.BitChord
+          - group.com.music.bitfuse
         # iCloud key-value store: syncs the per-song lyrics provider choice (O1).
         com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
-  BitChordWidget:
+  BitFuseWidget:
     type: app-extension
     supportedDestinations: [iOS]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.bitchord.BitChord.widget
+        PRODUCT_BUNDLE_IDENTIFIER: com.music.bitfuse.widget
     sources:
       - Sources/Widget
     info:
-      path: BitChordWidget-Info.plist
+      path: BitFuseWidget-Info.plist
       properties:
-        CFBundleDisplayName: BitChord Widget
+        CFBundleDisplayName: BitFuse Widget
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        BitChordRevision: "$(BITCHORD_BUILD_REVISION)"
+        BitFuseRevision: "$(BITFUSE_BUILD_REVISION)"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
-      path: BitChordWidget.entitlements
+      path: BitFuseWidget.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.application-groups:
-          - group.app.bitchord.BitChord
+          - group.com.music.bitfuse

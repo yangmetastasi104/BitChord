@@ -1,4 +1,4 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 /**
  * Apple Music TTML — `<p>` lines with timed `<span>` syllables.

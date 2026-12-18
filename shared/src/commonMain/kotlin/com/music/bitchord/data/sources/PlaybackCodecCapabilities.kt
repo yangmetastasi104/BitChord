@@ -1,7 +1,7 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.AudioQuality
+import com.music.bitfuse.data.settings.AppSettings
+import com.music.bitfuse.data.settings.AudioQuality
 import kotlin.concurrent.Volatile
 
 /** Host decoder capabilities; native stereo decoding remains the default. */

@@ -1,8 +1,8 @@
-package com.music.bitchord.data.auth
+package com.music.bitfuse.data.auth
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.innertube.Innertube
-import com.music.bitchord.data.settings.PlatformSettings
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.innertube.Innertube
+import com.music.bitfuse.data.settings.PlatformSettings
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json

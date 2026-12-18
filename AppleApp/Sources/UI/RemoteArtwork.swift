@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 
 /// A track's cover when it lives inside the file rather than beside it.
 ///

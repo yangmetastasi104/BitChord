@@ -1,9 +1,9 @@
 import SwiftUI
 import Observation
-import BitChordShared
+import BitFuseShared
 
 extension Notification.Name {
-    static let partyMembershipDidChange = Notification.Name("BitChordPartyMembershipDidChange")
+    static let partyMembershipDidChange = Notification.Name("BitFusePartyMembershipDidChange")
 }
 
 /// What the Listen Together screen reads, as one observable value.

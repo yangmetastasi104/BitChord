@@ -1,9 +1,9 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.DebugLog
-import com.music.bitchord.data.http.Http
-import com.music.bitchord.data.http.HttpStatusException
-import com.music.bitchord.data.http.RawHttpBytes
+import com.music.bitfuse.data.DebugLog
+import com.music.bitfuse.data.http.Http
+import com.music.bitfuse.data.http.HttpStatusException
+import com.music.bitfuse.data.http.RawHttpBytes
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
@@ -261,7 +261,7 @@ object StreamDownloadBridge {
                         url.contains("itag=18") -> "mp4"
                     else -> "m4a"
                 }
-                val path = "$tmpDir/bitchord-${NSUUID().UUIDString}.$ext"
+                val path = "$tmpDir/bitfuse-${NSUUID().UUIDString}.$ext"
                 tmpPath = path
 
                 // Upstream reads the total out of the URL's own `clen` rather than

@@ -1,4 +1,4 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
 /**
  * Swift-facing seam over [PlaybackTracker]. Progress is in whole seconds.

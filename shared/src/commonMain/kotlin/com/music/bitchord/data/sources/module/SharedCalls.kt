@@ -1,6 +1,6 @@
-package com.music.bitchord.data.sources.module
+package com.music.bitfuse.data.sources.module
 
-import com.music.bitchord.data.DebugLog
+import com.music.bitfuse.data.DebugLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
@@ -36,7 +36,7 @@ import kotlin.time.TimeSource
  * ## Why the work is not started in the caller's scope
  *
  * Because this layer's callers are *designed* to give up:
- * [SourceResolver][com.music.bitchord.data.sources.SourceResolver] cancels every
+ * [SourceResolver][com.music.bitfuse.data.sources.SourceResolver] cancels every
  * source still running the moment one of them answers. Started in the caller's
  * scope, each of those cancellations tore down a request that had already
  * reached the server — so the server did the work, answered, and found nobody

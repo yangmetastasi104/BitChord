@@ -1,6 +1,6 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
-import com.music.bitchord.data.settings.InstallId
+import com.music.bitfuse.data.settings.InstallId
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

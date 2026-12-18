@@ -4,7 +4,7 @@ import AppKit
 #else
 import UIKit
 #endif
-import BitChordShared
+import BitFuseShared
 import UniformTypeIdentifiers
 
 struct LibraryGridView: View {

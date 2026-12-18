@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 import UniformTypeIdentifiers
 #if os(iOS)
 import UIKit

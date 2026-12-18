@@ -1,4 +1,4 @@
-package com.music.bitchord.data.scrobbling
+package com.music.bitfuse.data.scrobbling
 
 /**
  * MD5 in pure Kotlin for Last.fm API signatures.

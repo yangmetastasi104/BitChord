@@ -1,10 +1,10 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.model.SearchFilter
-import com.music.bitchord.data.model.SearchResult
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.PlatformSettings
-import com.music.bitchord.data.sources.TrackMatcher
+import com.music.bitfuse.data.model.SearchFilter
+import com.music.bitfuse.data.model.SearchResult
+import com.music.bitfuse.data.model.Song
+import com.music.bitfuse.data.settings.PlatformSettings
+import com.music.bitfuse.data.sources.TrackMatcher
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

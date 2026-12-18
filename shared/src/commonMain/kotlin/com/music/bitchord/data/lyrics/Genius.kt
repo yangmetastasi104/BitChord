@@ -1,4 +1,4 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -36,7 +36,7 @@ object Genius {
      * What this says it is, which is deliberately not a browser. See the note on
      * [USER_AGENT].
      */
-    private const val USER_AGENT = "BitChord"
+    private const val USER_AGENT = "BitFuse"
 
     /**
      * Lyrics, unsynced, for the best match it can find.

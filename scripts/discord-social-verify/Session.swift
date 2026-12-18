@@ -36,7 +36,7 @@ struct PlatformSettings {
 
 @main struct SessionTest {
     @MainActor static func main() async {
-        let name = "BitChord.test." + UUID().uuidString
+        let name = "BitFuse.test." + UUID().uuidString
         let store = UserDefaults(suiteName: name)!
         defer { store.removePersistentDomain(forName: name) }
         let service = DiscordPresence(defaults: store)

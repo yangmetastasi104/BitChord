@@ -1,4 +1,4 @@
-package com.music.bitchord.data.auth
+package com.music.bitfuse.data.auth
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

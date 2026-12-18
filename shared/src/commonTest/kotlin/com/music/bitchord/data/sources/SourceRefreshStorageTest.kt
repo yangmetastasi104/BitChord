@@ -1,6 +1,6 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.settings.SecretRead
+import com.music.bitfuse.data.settings.SecretRead
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals

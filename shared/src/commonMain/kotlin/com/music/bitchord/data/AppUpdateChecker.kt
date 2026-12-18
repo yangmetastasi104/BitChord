@@ -1,6 +1,6 @@
-package com.music.bitchord.data
+package com.music.bitfuse.data
 
-import com.music.bitchord.data.http.Http
+import com.music.bitfuse.data.http.Http
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -45,7 +45,7 @@ object AppUpdateChecker {
     )
 
     private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/flyingsquirrel0419/BitChord/releases/latest"
+        "https://api.github.com/repos/yangmetastasi104/BitFuse/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
 

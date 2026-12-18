@@ -1,4 +1,4 @@
-package com.music.bitchord.data.settings
+package com.music.bitfuse.data.settings
 
 /**
  * Swift-facing seam over [SettingsSearch].

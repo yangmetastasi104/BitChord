@@ -1,6 +1,6 @@
 import Foundation
 #if os(iOS)
-import BitChordShared
+import BitFuseShared
 #endif
 
 enum NowPlayingClaimFailure: Equatable {
@@ -139,7 +139,7 @@ final class NowPlayingLifecycle {
                     try await perform(.publication, on: driver)
                     guard current(intent, driver) else { return }
                     if !driver.isApplicationPrimary {
-                        publicationError = NSError(domain: "BitChord.NowPlaying", code: 1,
+                        publicationError = NSError(domain: "BitFuse.NowPlaying", code: 1,
                             userInfo: [NSLocalizedDescriptionKey: "Publication completed without application-primary status"])
                     }
                 } catch {

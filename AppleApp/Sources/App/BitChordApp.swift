@@ -1,10 +1,10 @@
 import SwiftUI
 import Observation
-import BitChordShared
+import BitFuseShared
 import UserNotifications
 
 @main
-struct BitChordApp: App {
+struct BitFuseApp: App {
     // The player, the navigation model and the session come from `AppServices`
     // rather than being built here: App Intents (Siri, Shortcuts, Spotlight) run
     // in this process with no scene to read an environment from, and they have to
@@ -259,7 +259,7 @@ struct BitChordApp: App {
                 #endif
                 .onOpenURL { url in
                     #if os(iOS)
-                    if url.scheme?.lowercased() == "bitchord", url.host?.lowercased() == "direct" {
+                    if url.scheme?.lowercased() == "bitfuse", url.host?.lowercased() == "direct" {
                         DirectListening.shared.input = url.absoluteString
                         appModel.listenTogetherPresented = true
                         return
@@ -277,7 +277,7 @@ struct BitChordApp: App {
                     }
                     // Handling lives here, on the scene, rather than on `RootView`.
                     // It was installed in both places, so whichever ran second
-                    // consumed the link and the other was dead — a `bitchord://`
+                    // consumed the link and the other was dead — a `bitfuse://`
                     // link reached the player only by accident of ordering. On the
                     // scene it runs before the view hierarchy exists, which is what
                     // a cold launch from a link actually needs.

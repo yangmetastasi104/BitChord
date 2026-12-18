@@ -1,4 +1,4 @@
-package com.music.bitchord.data.listentogether
+package com.music.bitfuse.data.listentogether
 
 /** How a server is, as far as the last check could tell. */
 enum class ServerHealth { UNKNOWN, CHECKING, ONLINE, OFFLINE }

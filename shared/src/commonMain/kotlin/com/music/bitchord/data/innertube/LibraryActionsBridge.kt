@@ -1,10 +1,10 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.LikeState
-import com.music.bitchord.data.model.LikeStatus
-import com.music.bitchord.data.model.PlaylistPrivacy
-import com.music.bitchord.data.model.SongMenu
-import com.music.bitchord.data.model.UserPlaylist
+import com.music.bitfuse.data.LikeState
+import com.music.bitfuse.data.model.LikeStatus
+import com.music.bitfuse.data.model.PlaylistPrivacy
+import com.music.bitfuse.data.model.SongMenu
+import com.music.bitfuse.data.model.UserPlaylist
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

@@ -1,6 +1,6 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
-import com.music.bitchord.data.settings.PlatformSettings
+import com.music.bitfuse.data.settings.PlatformSettings
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 

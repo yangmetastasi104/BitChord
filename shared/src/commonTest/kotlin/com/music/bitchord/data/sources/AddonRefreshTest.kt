@@ -1,10 +1,10 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.crypto.Sha256
-import com.music.bitchord.data.sources.addon.AddonException
-import com.music.bitchord.data.sources.addon.AddonRefresh
-import com.music.bitchord.data.sources.addon.AddonRefreshSession
-import com.music.bitchord.data.sources.module.SharedCalls
+import com.music.bitfuse.data.crypto.Sha256
+import com.music.bitfuse.data.sources.addon.AddonException
+import com.music.bitfuse.data.sources.addon.AddonRefresh
+import com.music.bitfuse.data.sources.addon.AddonRefreshSession
+import com.music.bitfuse.data.sources.module.SharedCalls
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

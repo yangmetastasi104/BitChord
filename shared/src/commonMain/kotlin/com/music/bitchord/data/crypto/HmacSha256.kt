@@ -1,4 +1,4 @@
-package com.music.bitchord.data.crypto
+package com.music.bitfuse.data.crypto
 
 /** HMAC-SHA256 in pure Kotlin for Musixmatch request signing. */
 internal object HmacSha256 {

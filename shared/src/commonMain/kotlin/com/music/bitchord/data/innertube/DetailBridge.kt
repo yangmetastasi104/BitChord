@@ -1,8 +1,8 @@
-package com.music.bitchord.data.innertube
+package com.music.bitfuse.data.innertube
 
-import com.music.bitchord.data.model.BrowseType
-import com.music.bitchord.data.model.DetailPage
-import com.music.bitchord.data.model.browseTypeOf
+import com.music.bitfuse.data.model.BrowseType
+import com.music.bitfuse.data.model.DetailPage
+import com.music.bitfuse.data.model.browseTypeOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

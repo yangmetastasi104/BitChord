@@ -1,6 +1,6 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
-import com.music.bitchord.data.settings.SecretRead
+import com.music.bitfuse.data.settings.SecretRead
 
 /** Only an explicit edit/removal may change a renewal secret; list edits never rewrite them. */
 internal class SourceRefreshStorage(

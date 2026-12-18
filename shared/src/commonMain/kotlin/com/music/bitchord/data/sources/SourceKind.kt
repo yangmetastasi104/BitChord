@@ -1,4 +1,4 @@
-package com.music.bitchord.data.sources
+package com.music.bitfuse.data.sources
 
 /**
  * Port of upstream `data/sources/SourceKind.kt` — the kinds of source this build

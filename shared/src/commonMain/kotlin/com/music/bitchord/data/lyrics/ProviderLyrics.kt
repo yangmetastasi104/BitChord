@@ -1,4 +1,4 @@
-package com.music.bitchord.data.lyrics
+package com.music.bitfuse.data.lyrics
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -7,7 +7,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
- * Turns the wire formats used by the smaller providers into BitChord lyrics.
+ * Turns the wire formats used by the smaller providers into BitFuse lyrics.
  *
  * The sniff rather than a decode, because these are not one format. The same
  * endpoint will hand back TTML on one track, Karaoke LRC on the next and plain

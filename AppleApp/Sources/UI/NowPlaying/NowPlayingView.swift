@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 import UniformTypeIdentifiers
 import AVKit
 import CoreImage
@@ -105,7 +105,7 @@ struct NowPlayingView: View {
             Button("Enable audio mixing") { controller.setMixWithOtherAudio(true) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("iOS may show another app in Lock Screen and Control Center while audio mixing is enabled. Turn mixing off to give BitChord audio priority.")
+            Text("iOS may show another app in Lock Screen and Control Center while audio mixing is enabled. Turn mixing off to give BitFuse audio priority.")
         }
         #endif
         .sheet(isPresented: $showOutputDevice) {

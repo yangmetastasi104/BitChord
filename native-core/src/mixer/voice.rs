@@ -43,7 +43,7 @@ mod bitrate_tests {
 
     #[test]
     fn completed_file_uses_whole_recording_and_growing_file_has_no_average() {
-        let path = std::env::temp_dir().join(format!("bitchord-bitrate-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("bitfuse-bitrate-{}", std::process::id()));
         std::fs::write(&path, vec![0u8; 2_844_354]).unwrap();
         let source = SourceKind::Path(path.to_string_lossy().into_owned());
         assert_eq!(complete_file_kbps(&source, 169.021), Some(135));

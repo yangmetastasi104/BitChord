@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import BitFuseShared
 import UniformTypeIdentifiers
 #if os(iOS)
 import UIKit
@@ -197,7 +197,7 @@ struct TranslationPreferenceView: View {
                 }
             } footer: {
                 if engine == .google {
-                    Text("BitChord sends lyrics to Google Translate when you open them.")
+                    Text("BitFuse sends lyrics to Google Translate when you open them.")
                 } else if engine == .fluent {
                     Text("Uses Apple Intelligence when available for more natural translations. Otherwise uses standard offline models.")
                 } else {

@@ -1,4 +1,4 @@
-package com.music.bitchord.data.canvas
+package com.music.bitfuse.data.canvas
 
 /**
  * A looping video that stands in for a track's cover art — Spotify Canvas or
