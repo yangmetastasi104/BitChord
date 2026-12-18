@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   release:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 120
     env:
       VERSION: ${{ inputs.version }}
@@ -54,7 +54,8 @@ jobs:
           fi
       - name: Select Xcode
         run: |
-          xcode="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)"
+          xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)"
+          if [[ -z "$xcode" ]]; then xcode=/Applications/Xcode.app; fi
           test -n "$xcode"
           sudo xcode-select -s "$xcode/Contents/Developer"
           xcodebuild -version
